@@ -1,8 +1,12 @@
 import { expect, test, type Page } from '@playwright/test';
 import { noConsoleErrors, reducedMotion } from './helpers';
+import { PROJECTS } from '../../src/scripts/proof/projects';
 
 const SECTION = '[id="06-proof"]';
 const CHIP_LABELS = ['The problem', 'What we built', 'Key features', "Who it's for"];
+const KEYS = PROJECTS.map((p) => p.key);
+const CLAIMS = PROJECTS.reduce((n, p) => n + p.facts.length, 0);
+const VIDEO_KEYS = PROJECTS.filter((p) => p.video).map((p) => p.key);
 
 interface SparkState {
   speed: number;
@@ -55,7 +59,7 @@ function channels(value: string): number[] {
 }
 
 test.describe('@proof', () => {
-  test('@proof both rows, spark on card 2 lit', async ({ page }) => {
+  test('@proof every row, spark on card 2 lit', async ({ page }) => {
     const consoleErrors = noConsoleErrors(page);
 
     await page.goto('/', { waitUntil: 'networkidle' });
@@ -67,20 +71,21 @@ test.describe('@proof', () => {
     await expect(section).toHaveCount(1);
 
     const rows = section.locator('article.pr3-a');
-    await expect(rows).toHaveCount(2);
+    await expect(rows).toHaveCount(KEYS.length);
     expect(await rows.evaluateAll((elements) => elements.map((el) => el.getAttribute('data-key')))).toEqual([
       'sur9e',
       'hf',
+      'mr',
     ]);
 
-    for (let row = 0; row < 2; row += 1) {
+    for (let row = 0; row < KEYS.length; row += 1) {
       const facts = rows.nth(row).locator('.pf-fact');
       await expect(facts).toHaveCount(4);
       expect(await facts.locator('dt .pf-l').allTextContents()).toEqual(CHIP_LABELS);
     }
 
     const claims = section.locator('.pf-fact dd');
-    await expect(claims).toHaveCount(8);
+    await expect(claims).toHaveCount(CLAIMS);
     const allClaimsVisible = await claims.evaluateAll((elements) =>
       elements.every(
         (el) =>
@@ -156,11 +161,11 @@ test.describe('@proof', () => {
     expect(sparkDisplay).toBe('none');
 
     const rows = section.locator('article.pr3-a');
-    await expect(rows).toHaveCount(2);
-    await expect(section.locator('.pf-fact')).toHaveCount(8);
+    await expect(rows).toHaveCount(KEYS.length);
+    await expect(section.locator('.pf-fact')).toHaveCount(CLAIMS);
 
     const claims = section.locator('.pf-fact dd');
-    await expect(claims).toHaveCount(8);
+    await expect(claims).toHaveCount(CLAIMS);
     const allClaimsVisible = await claims.evaluateAll((elements) =>
       elements.every((el) => (el as HTMLElement).checkVisibility({ checkVisibilityCSS: true, checkOpacity: true })),
     );
@@ -174,23 +179,60 @@ test.describe('@proof', () => {
     consoleErrors.assertNone();
   });
 
+  test('@proof the first Video.js import drops native controls on every player at once', async ({ page }) => {
+    // A short viewport shrinks the one-viewport fetch-ahead margin, so the second player's own island stays unarmed.
+    await page.setViewportSize({ width: page.viewportSize()!.width, height: 300 });
+    await page.goto('/', { waitUntil: 'networkidle' });
+    await page
+      .locator(`${SECTION} article[data-key="${VIDEO_KEYS[0]}"] video`)
+      .evaluate((el) => el.scrollIntoView({ block: 'start' }));
+    await page.waitForFunction(() => customElements.get('video-player') !== undefined);
+    const gap = await page.evaluate(() => {
+      const v = document.querySelectorAll<HTMLElement>('[id="06-proof"] video');
+      return v[v.length - 1].getBoundingClientRect().top - innerHeight;
+    });
+    expect(gap).toBeGreaterThan(300);
+    const controls = await page
+      .locator(`${SECTION} video`)
+      .evaluateAll((els) => els.map((el) => el.hasAttribute('controls')));
+    expect(controls).toEqual(VIDEO_KEYS.map(() => false));
+  });
+
+  test('@proof a music-only video is described in text, linked to the player', async ({ page }) => {
+    await page.goto('/', { waitUntil: 'load' });
+    // Pinned to the Mock Review row, so dropping its description from the data fails here instead of skipping.
+    const video = page.locator(`${SECTION} article[data-key="mr"] video`);
+    const id = await video.getAttribute('aria-describedby');
+    expect(id).toBeTruthy();
+    await expect(page.locator(`[id="${id}"]`)).toContainText('hermes plugins install mock-review');
+  });
+
   test.describe('no JavaScript', () => {
     test.use({ javaScriptEnabled: false });
 
-    test('the demo video keeps its native controls and nothing covers them', async ({ page }) => {
+    test('every demo video keeps its native controls and nothing covers them', async ({ page }) => {
       await page.goto('/', { waitUntil: 'load' });
-      const video = page.locator(`${SECTION} article[data-key="hf"] video`);
-      await video.scrollIntoViewIfNeeded();
-      await expect(video).toHaveAttribute('controls', '');
+      expect(VIDEO_KEYS).toEqual(['hf', 'mr']);
       // Without JS the Video.js elements never upgrade, so the native controls are the only ones.
       expect(await page.evaluate(() => customElements.get('video-player') === undefined)).toBe(true);
-      // The point just above the video's bottom edge, where the native play and scrub controls sit, belongs to the video.
-      const covered = await video.evaluate((el) => {
-        const r = el.getBoundingClientRect();
-        const hit = document.elementFromPoint(r.left + 24, r.bottom - 20);
-        return hit === el ? 'video' : (hit?.tagName ?? 'none');
-      });
-      expect(covered).toBe('video');
+      for (const key of VIDEO_KEYS) {
+        const video = page.locator(`${SECTION} article[data-key="${key}"] video`);
+        await video.scrollIntoViewIfNeeded();
+        await expect(video).toHaveAttribute('controls', '');
+        // The point just above the video's bottom edge, where the native play and scrub controls sit, belongs to the video.
+        const covered = await video.evaluate((el) => {
+          const r = el.getBoundingClientRect();
+          const hit = document.elementFromPoint(r.left + 24, r.bottom - 20);
+          return hit === el ? 'video' : (hit?.tagName ?? 'none');
+        });
+        expect(covered, key).toBe('video');
+      }
+    });
+
+    test('a video without speech ships no captions track', async ({ page }) => {
+      await page.goto('/', { waitUntil: 'load' });
+      await expect(page.locator(`${SECTION} article[data-key="hf"] video track[kind="captions"]`)).toHaveCount(1);
+      await expect(page.locator(`${SECTION} article[data-key="mr"] video track`)).toHaveCount(0);
     });
   });
 });

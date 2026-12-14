@@ -213,9 +213,9 @@ Code versions of the brand kit's block line (`Blocks.astro`, `src/lib/motif.ts`)
 
 ### Don't:
 - **Don't** use gradients, glow, neon, glass/blur, shadows, 3D, orbs, particles or marquees.
-  The one exception is the demo-video player in Proof (`.pr3-mc` in `Proof.astro`, the Video.js neutral skin): a bottom scrim fade, a round centre
+  The one exception is the demo-video players in Proof (`.pr3-mc` in `Proof.astro`, the Video.js neutral skin): a bottom scrim fade, a round centre
   play button, rounded controls, a blurred settings menu and small shadows on menus and the scrub thumb, so it reads like a familiar player. It stays inside the player and is not a pattern for other sections.
 - **Don't** build three-up icon cards, bento grids or fake dashboards. Use ledger rows or one report panel.
 - **Don't** nest a bordered box inside a panel.
 - **Don't** use orange for body text, or on the light paper colour at all except as a graphic.
-- **Don't** add people, mascots, stock photos, client logos, testimonials or invented metrics. The one exception is the hermes-finance demo video in Proof (PR #8): its on-camera characters are AI-generated, labelled synthetic, and are never the founder or a customer.
+- **Don't** add people, mascots, stock photos, client logos, testimonials or invented metrics. The exceptions are the two Proof videos. The hermes-finance demo (PR #8): its on-camera characters are AI-generated, labelled synthetic, and are never the founder or a customer. The Mock Review promo: bright multi-brand comic art for four fictional brands, labelled as such, framed inside the player and never a pattern for the page around it.

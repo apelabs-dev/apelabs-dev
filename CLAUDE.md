@@ -30,6 +30,8 @@ noindex), `/proof/`, `/process/`, `/faq/` (FAQPage JSON-LD), `/contact/`, `/priv
 
 **Copy:** all visible copy is in `src/lib/copy.ts`, verbatim from the copy deck. Do not reword it in
 components. SEO titles, descriptions and JSON-LD are in `src/lib/seo.ts`; nav, CTA and email in `src/lib/site.ts`.
+The one exception is the landing's Proof rows (sur9e, Hermes Finances, Mock Review): their copy lives in
+`src/scripts/proof/projects.ts` and is approved in the PR that changes it, not checked against the deck.
 
 **Layout:** `src/layouts/BaseLayout.astro` holds the head (SEO, OG/Twitter, brand-kit icons + manifest,
 JSON-LD, optional Cloudflare Web Analytics when `PUBLIC_CF_WEB_ANALYTICS_TOKEN` is set). There is no GA4.
