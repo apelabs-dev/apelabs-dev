@@ -179,6 +179,35 @@ test.describe('@proof', () => {
     consoleErrors.assertNone();
   });
 
+  test('@proof the first Video.js import drops native controls on every player at once', async ({ page }) => {
+    // A short viewport shrinks the one-viewport fetch-ahead margin, so the second player's own island stays unarmed.
+    await page.setViewportSize({ width: page.viewportSize()!.width, height: 300 });
+    await page.goto('/', { waitUntil: 'networkidle' });
+    await page
+      .locator(`${SECTION} article[data-key="${VIDEO_KEYS[0]}"] video`)
+      .evaluate((el) => el.scrollIntoView({ block: 'start' }));
+    await page.waitForFunction(() => customElements.get('video-player') !== undefined);
+    const gap = await page.evaluate(() => {
+      const v = document.querySelectorAll<HTMLElement>('[id="06-proof"] video');
+      return v[v.length - 1].getBoundingClientRect().top - innerHeight;
+    });
+    expect(gap).toBeGreaterThan(300);
+    const controls = await page
+      .locator(`${SECTION} video`)
+      .evaluateAll((els) => els.map((el) => el.hasAttribute('controls')));
+    expect(controls).toEqual(VIDEO_KEYS.map(() => false));
+  });
+
+  test('@proof a music-only video is described in text, linked to the player', async ({ page }) => {
+    await page.goto('/', { waitUntil: 'load' });
+    for (const p of PROJECTS.filter((x) => x.video?.description)) {
+      const video = page.locator(`${SECTION} article[data-key="${p.key}"] video`);
+      const id = await video.getAttribute('aria-describedby');
+      expect(id, p.key).toBeTruthy();
+      await expect(page.locator(`[id="${id}"]`)).toHaveText(p.video!.description!);
+    }
+  });
+
   test.describe('no JavaScript', () => {
     test.use({ javaScriptEnabled: false });
 

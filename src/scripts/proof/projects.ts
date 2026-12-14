@@ -35,6 +35,8 @@ export interface ProofVideo {
   width: number;
   height: number;
   label: string;
+  /** What a music-only video shows, linked to the player as its text alternative (no speech, so no captions). */
+  description?: string;
 }
 
 export interface ProofProject {
@@ -169,7 +171,7 @@ export const PROJECTS: ProofProject[] = [
     desc: 'Review boards for UI mockups, built as a Hermes plugin.',
     tag: 'public, open source',
     links: [{ label: 'See it on GitHub', href: 'https://github.com/apelabs-dev/hermes-mock-review', arrow: true }],
-    frameFill: 'linear-gradient(#1a1838, #15142b 40%, #121224)',
+    frameFill: '#15142b',
     max: 792,
     // The 49 s promo cut is the whole showcase: the cover is the poster, nothing loads until Play. No speech, so no captions.
     video: {
@@ -178,6 +180,8 @@ export const PROJECTS: ProofProject[] = [
       width: 1920,
       height: 1080,
       label: 'Mock Review: every board is its own universe (49 second video, music only, no narration)',
+      description:
+        'What the video shows: four review boards, each for a fictional brand. On Petal & Paw, a dog-walking site, Maya pins the "Book a walk" button and asks Hermes to make it louder, and Hermes replies that it is done. On-screen: "Pin what feels off. Hermes will respond." On Ledgerline, a finance app, each section is marked Approve, Change or Skip, and Hermes starts on a requested change. On Sky Forge, a game-art canvas, a teammate comments on one frame. On-screen: "Canvas boards for the whole team." On Inkwell, a magazine board, notes appear along the page: "Leave comments", "Adjust mocks live", "Wake Hermes in threads", "Call it from any thread" and "Updated UI". It ends on "Review UI mockups with your agent" and the install command, hermes plugins install mock-review.',
     },
     caption: 'Promo video, 49s, fictional brands and data',
     facts: [
@@ -194,7 +198,7 @@ export const PROJECTS: ProofProject[] = [
       {
         icon: 'map-pin',
         label: 'Key features',
-        text: 'Send wakes the agent in the chat the review came from, with your marks attached. Mocks render at desktop, tablet and phone widths, in light and dark, and export to PNG, PDF, HTML or Markdown.',
+        text: 'Send wakes your agent in the chat the review came from, with your marks attached. Boards show each mock at desktop, tablet and phone widths, in light and dark, and a round exports to PNG, PDF, HTML or Markdown.',
       },
       {
         icon: 'pen-tool',
