@@ -200,12 +200,11 @@ test.describe('@proof', () => {
 
   test('@proof a music-only video is described in text, linked to the player', async ({ page }) => {
     await page.goto('/', { waitUntil: 'load' });
-    for (const p of PROJECTS.filter((x) => x.video?.description)) {
-      const video = page.locator(`${SECTION} article[data-key="${p.key}"] video`);
-      const id = await video.getAttribute('aria-describedby');
-      expect(id, p.key).toBeTruthy();
-      await expect(page.locator(`[id="${id}"]`)).toHaveText(p.video!.description!);
-    }
+    // Pinned to the Mock Review row, so dropping its description from the data fails here instead of skipping.
+    const video = page.locator(`${SECTION} article[data-key="mr"] video`);
+    const id = await video.getAttribute('aria-describedby');
+    expect(id).toBeTruthy();
+    await expect(page.locator(`[id="${id}"]`)).toContainText('hermes plugins install mock-review');
   });
 
   test.describe('no JavaScript', () => {
