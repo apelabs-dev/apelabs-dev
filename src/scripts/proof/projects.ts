@@ -30,14 +30,15 @@ export interface ProofElement {
 export interface ProofVideo {
   src: string;
   poster: string;
-  captions: string;
+  /** WebVTT captions; omitted for a video with no speech. */
+  captions?: string;
   width: number;
   height: number;
   label: string;
 }
 
 export interface ProofProject {
-  key: 'sur9e' | 'hf';
+  key: 'sur9e' | 'hf' | 'mr';
   name: string;
   wordmark?: { src: string; alt: string; width: number; height: number };
   lockup?: string;
@@ -47,7 +48,8 @@ export interface ProofProject {
   links: ProofLink[];
   frameFill: string;
   max: number;
-  element: ProofElement;
+  /** The still cut from the app; a row with a video may leave it out. */
+  element?: ProofElement;
   video?: ProofVideo;
   caption?: string;
   facts: ProofFact[];
@@ -56,7 +58,7 @@ export interface ProofProject {
 export const SECTION = {
   label: 'Proof',
   heading: "Apps we've built.",
-  line: 'Two products we designed, built and run ourselves.',
+  line: 'Three products we designed, built and run ourselves.',
 } as const;
 
 export const PROJECTS: ProofProject[] = [
@@ -156,6 +158,48 @@ export const PROJECTS: ProofProject[] = [
         icon: 'house',
         label: "Who it's for",
         text: 'A household that wants its money in one place and under its own roof. US banks for now.',
+      },
+    ],
+  },
+  {
+    key: 'mr',
+    name: 'Mock Review',
+    lockup: 'Mock Review',
+    mark: { src: '/assets/proof/mr-icon.svg', width: 30, height: 30 },
+    desc: 'Review boards for UI mockups, built as a Hermes plugin.',
+    tag: 'public, open source',
+    links: [{ label: 'See it on GitHub', href: 'https://github.com/apelabs-dev/hermes-mock-review', arrow: true }],
+    frameFill: 'linear-gradient(#1a1838, #15142b 40%, #121224)',
+    max: 792,
+    // The 49 s promo cut is the whole showcase: the cover is the poster, nothing loads until Play. No speech, so no captions.
+    video: {
+      src: '/assets/proof/mr-video/mock-review.mp4',
+      poster: '/assets/proof/mr-video/mock-review-poster.jpg',
+      width: 1920,
+      height: 1080,
+      label: 'Mock Review: every board is its own universe (49 second video, music only, no narration)',
+    },
+    caption: 'Promo video, 49s, fictional brands and data',
+    facts: [
+      {
+        icon: 'message-square-warning',
+        label: 'The problem',
+        text: 'An AI agent can mock up a screen in seconds, but feedback on it still means screenshots and long chat messages about which button you meant.',
+      },
+      {
+        icon: 'layout-dashboard',
+        label: 'What we built',
+        text: 'A Hermes plugin that turns the options your agent drew into a review board. You mark each one Approve, Change or Skip, pin notes on the mocks and press Send.',
+      },
+      {
+        icon: 'map-pin',
+        label: 'Key features',
+        text: 'Send wakes the agent in the chat the review came from, with your marks attached. Mocks render at desktop, tablet and phone widths, in light and dark, and export to PNG, PDF, HTML or Markdown.',
+      },
+      {
+        icon: 'pen-tool',
+        label: "Who it's for",
+        text: 'Anyone who designs or plans with an AI agent and would rather decide on the screen than in a chat thread.',
       },
     ],
   },

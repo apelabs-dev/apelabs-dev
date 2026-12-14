@@ -1,8 +1,12 @@
 import { expect, test, type Page } from '@playwright/test';
 import { noConsoleErrors, reducedMotion } from './helpers';
+import { PROJECTS } from '../../src/scripts/proof/projects';
 
 const SECTION = '[id="06-proof"]';
 const CHIP_LABELS = ['The problem', 'What we built', 'Key features', "Who it's for"];
+const KEYS = PROJECTS.map((p) => p.key);
+const CLAIMS = PROJECTS.reduce((n, p) => n + p.facts.length, 0);
+const VIDEO_KEYS = PROJECTS.filter((p) => p.video).map((p) => p.key);
 
 interface SparkState {
   speed: number;
@@ -55,7 +59,7 @@ function channels(value: string): number[] {
 }
 
 test.describe('@proof', () => {
-  test('@proof both rows, spark on card 2 lit', async ({ page }) => {
+  test('@proof every row, spark on card 2 lit', async ({ page }) => {
     const consoleErrors = noConsoleErrors(page);
 
     await page.goto('/', { waitUntil: 'networkidle' });
@@ -67,20 +71,21 @@ test.describe('@proof', () => {
     await expect(section).toHaveCount(1);
 
     const rows = section.locator('article.pr3-a');
-    await expect(rows).toHaveCount(2);
+    await expect(rows).toHaveCount(KEYS.length);
     expect(await rows.evaluateAll((elements) => elements.map((el) => el.getAttribute('data-key')))).toEqual([
       'sur9e',
       'hf',
+      'mr',
     ]);
 
-    for (let row = 0; row < 2; row += 1) {
+    for (let row = 0; row < KEYS.length; row += 1) {
       const facts = rows.nth(row).locator('.pf-fact');
       await expect(facts).toHaveCount(4);
       expect(await facts.locator('dt .pf-l').allTextContents()).toEqual(CHIP_LABELS);
     }
 
     const claims = section.locator('.pf-fact dd');
-    await expect(claims).toHaveCount(8);
+    await expect(claims).toHaveCount(CLAIMS);
     const allClaimsVisible = await claims.evaluateAll((elements) =>
       elements.every(
         (el) =>
@@ -156,11 +161,11 @@ test.describe('@proof', () => {
     expect(sparkDisplay).toBe('none');
 
     const rows = section.locator('article.pr3-a');
-    await expect(rows).toHaveCount(2);
-    await expect(section.locator('.pf-fact')).toHaveCount(8);
+    await expect(rows).toHaveCount(KEYS.length);
+    await expect(section.locator('.pf-fact')).toHaveCount(CLAIMS);
 
     const claims = section.locator('.pf-fact dd');
-    await expect(claims).toHaveCount(8);
+    await expect(claims).toHaveCount(CLAIMS);
     const allClaimsVisible = await claims.evaluateAll((elements) =>
       elements.every((el) => (el as HTMLElement).checkVisibility({ checkVisibilityCSS: true, checkOpacity: true })),
     );
@@ -177,20 +182,29 @@ test.describe('@proof', () => {
   test.describe('no JavaScript', () => {
     test.use({ javaScriptEnabled: false });
 
-    test('the demo video keeps its native controls and nothing covers them', async ({ page }) => {
+    test('every demo video keeps its native controls and nothing covers them', async ({ page }) => {
       await page.goto('/', { waitUntil: 'load' });
-      const video = page.locator(`${SECTION} article[data-key="hf"] video`);
-      await video.scrollIntoViewIfNeeded();
-      await expect(video).toHaveAttribute('controls', '');
+      expect(VIDEO_KEYS).toEqual(['hf', 'mr']);
       // Without JS the Video.js elements never upgrade, so the native controls are the only ones.
       expect(await page.evaluate(() => customElements.get('video-player') === undefined)).toBe(true);
-      // The point just above the video's bottom edge, where the native play and scrub controls sit, belongs to the video.
-      const covered = await video.evaluate((el) => {
-        const r = el.getBoundingClientRect();
-        const hit = document.elementFromPoint(r.left + 24, r.bottom - 20);
-        return hit === el ? 'video' : (hit?.tagName ?? 'none');
-      });
-      expect(covered).toBe('video');
+      for (const key of VIDEO_KEYS) {
+        const video = page.locator(`${SECTION} article[data-key="${key}"] video`);
+        await video.scrollIntoViewIfNeeded();
+        await expect(video).toHaveAttribute('controls', '');
+        // The point just above the video's bottom edge, where the native play and scrub controls sit, belongs to the video.
+        const covered = await video.evaluate((el) => {
+          const r = el.getBoundingClientRect();
+          const hit = document.elementFromPoint(r.left + 24, r.bottom - 20);
+          return hit === el ? 'video' : (hit?.tagName ?? 'none');
+        });
+        expect(covered, key).toBe('video');
+      }
+    });
+
+    test('a video without speech ships no captions track', async ({ page }) => {
+      await page.goto('/', { waitUntil: 'load' });
+      await expect(page.locator(`${SECTION} article[data-key="hf"] video track[kind="captions"]`)).toHaveCount(1);
+      await expect(page.locator(`${SECTION} article[data-key="mr"] video track`)).toHaveCount(0);
     });
   });
 });

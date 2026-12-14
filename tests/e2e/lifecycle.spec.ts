@@ -131,6 +131,10 @@ test.describe('island lifecycle', () => {
     await page.goto('/', { waitUntil: 'networkidle' });
     const before = new Set(await page.evaluate(() => performance.getEntriesByType('resource').map((e) => e.name)));
     for (const sel of [JOURNEY, '[id="05-services"]', '[id="06-proof"]']) await island(page, sel, 'destroy');
+    // Each Proof video player is its own island (the Video.js chunks), so cancel those too.
+    await page
+      .locator('[data-pr3-mc]')
+      .evaluateAll((els) => els.forEach((el) => (el as IslandEl).__island!.destroy()));
     // Scroll the whole page: nothing that was cancelled wakes up, and no section chunk is fetched.
     for (let i = 0; i < 40; i++) await page.mouse.wheel(0, 600), await page.waitForTimeout(40);
     await page.waitForTimeout(800);
