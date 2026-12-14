@@ -198,7 +198,7 @@ export const PROJECTS: ProofProject[] = [
       {
         icon: 'map-pin',
         label: 'Key features',
-        text: 'Send wakes your agent in the chat the review came from, with your marks attached. Boards show each mock at desktop, tablet and phone widths, in light and dark, and a round exports to PNG, PDF, HTML or Markdown.',
+        text: 'Send can wake your agent in the chat the review came from, with your marks attached. Boards show each mock at desktop, tablet and phone widths, in light and dark, and a round exports to PNG, PDF, HTML or Markdown.',
       },
       {
         icon: 'pen-tool',
