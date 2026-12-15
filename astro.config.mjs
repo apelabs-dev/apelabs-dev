@@ -4,9 +4,8 @@ import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 import react from '@astrojs/react';
 
-// Pages kept out of the sitemap. /blog/ joins the sitemap once the first post exists
-// (remove it here and drop the noindex in src/pages/blog/index.astro).
-const NOT_IN_SITEMAP = ['/blog/', '/diagnostic/thanks/', '/404/'];
+// Pages kept out of the sitemap. /blog/ and its posts are in the sitemap (first post published 2026-12-15).
+const NOT_IN_SITEMAP = ['/diagnostic/thanks/', '/404/'];
 
 // Older subpages from the 2026-10-30 build. The landing does not link them and they predate the new
 // design, so they stay noindex and out of the sitemap until they are restyled and linked.

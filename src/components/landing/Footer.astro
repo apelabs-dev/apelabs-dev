@@ -2,8 +2,8 @@
 // Footer, deck option B: two lines on the page frame. Line one is the lockup and the strapline with
 // the email on the far side; line two is the nav and the legal bits. Copy is deck copy, verbatim.
 //
-// Blog and GitHub lead off this page, so they stay inert (aria-disabled, no href) exactly
-// as in the deck rather than shipping dead links.
+// GitHub leads off this page, so it stays inert (aria-disabled, no href) exactly as in the deck
+// rather than shipping a dead link. Blog is live now that the first teardown is published.
 import Logo from '../Logo.astro';
 
 const LINKS = [
@@ -12,7 +12,7 @@ const LINKS = [
   { label: 'More services', href: '#05-services' },
   { label: 'Proof', href: '#06-proof' },
   { label: 'FAQ', href: '#07-faq' },
-  { label: 'Blog', href: null },
+  { label: 'Blog', href: '/blog/' },
 ];
 ---
 
@@ -96,6 +96,11 @@ const LINKS = [
   /* Leads off this page: shown, but not a link. */
   .is-inert {
     cursor: default;
+  }
+  /* When the nav wraps (phones), rows sit 44px apart so each link's 44px hit area stays its own:
+     Blog drops alone under Repair at 375px. Desktop and tablet keep one row, so nothing moves there. */
+  .ft-nav ul {
+    row-gap: 20px;
   }
   .ft-logo {
     display: inline-block;

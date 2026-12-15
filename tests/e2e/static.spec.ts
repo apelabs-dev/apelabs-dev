@@ -93,14 +93,15 @@ test.describe('@static', () => {
     await expect(footer.locator('.ft-mail a')).toHaveAttribute('href', 'mailto:hello@apelabs.dev');
     await expect(footer.locator('.ft-logo')).toHaveAttribute('href', '#top');
 
-    // Privacy links to its page; Blog and GitHub lead off this page: shown, but never dead links.
+    // Privacy and Blog link to their pages; GitHub leads off this page: shown, but never a dead link.
     await expect(footer.getByRole('link', { name: 'Privacy' })).toHaveAttribute('href', '/privacy/');
+    await expect(footer.getByRole('link', { name: 'Blog' })).toHaveAttribute('href', '/blog/');
     const inert = footer.locator('.is-inert');
-    await expect(inert).toHaveCount(2);
+    await expect(inert).toHaveCount(1);
     const inertHrefs = await inert.evaluateAll((elements) =>
       elements.map((element) => element.getAttribute('href')),
     );
-    expect(inertHrefs).toEqual([null, null]);
+    expect(inertHrefs).toEqual([null]);
 
     await expect(footer).toHaveScreenshot('footer.png');
 

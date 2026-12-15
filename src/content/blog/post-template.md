@@ -9,5 +9,4 @@ draft: true
 Rules from the SEO plan: no invented client stories, label any sample as a sample, the author is
 the organization (apeLabs), no individual names. Title at most 60 characters, description at most 155.
 
-When the first real post is published, remove the `noindex` logic in `src/pages/blog/index.astro`
-if you want it explicit, and take `/blog/` out of `NOT_IN_SITEMAP` in `astro.config.mjs`.
+/blog/ is in the sitemap and has `noindex` only when there are no non-draft posts. Draft posts have no generated page.
