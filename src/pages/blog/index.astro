@@ -1,6 +1,5 @@
 ---
-// Blog index. No published posts at launch, so the page is noindex and out of the sitemap
-// until the first one exists (see src/content/blog/post-template.md).
+// Blog index. Indexable once at least one post is published; with none, the page stays noindex.
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Arrow from '../../components/Arrow.astro';

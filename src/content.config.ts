@@ -1,6 +1,5 @@
-// Blog posts: Markdown files in src/content/blog/. At launch it holds only post-template.md
-// (a draft, never built), so /blog/ is noindex; the first real post also needs /blog/ taken
-// out of the sitemap exclusion in astro.config.mjs.
+// Blog posts: Markdown files in src/content/blog/. Files with `draft: true` (post-template.md and
+// any post not yet due) are never built. To publish a held post, set `draft: false` and its real pubDate.
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
