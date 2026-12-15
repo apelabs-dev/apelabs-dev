@@ -97,6 +97,11 @@ const LINKS = [
   .is-inert {
     cursor: default;
   }
+  /* When the nav wraps (phones), rows sit 44px apart so each link's 44px hit area stays its own:
+     Blog drops alone under Repair at 375px. Desktop and tablet keep one row, so nothing moves there. */
+  .ft-nav ul {
+    row-gap: 20px;
+  }
   .ft-logo {
     display: inline-block;
     flex: none;

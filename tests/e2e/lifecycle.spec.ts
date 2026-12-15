@@ -246,6 +246,7 @@ test.describe('tap targets', () => {
       '#05-services',
       '#06-proof',
       '#07-faq',
+      '/blog/',
       '/privacy/',
     ]);
     for (const l of links) {
