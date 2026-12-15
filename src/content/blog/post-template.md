@@ -9,4 +9,4 @@ draft: true
 Rules from the SEO plan: no invented client stories, label any sample as a sample, the author is
 the organization (apeLabs), no individual names. Title at most 60 characters, description at most 155.
 
-/blog/ is in the sitemap and indexable as soon as one post has `draft: false`.
+/blog/ is in the sitemap and has `noindex` only when there are no non-draft posts. Draft posts have no generated page.

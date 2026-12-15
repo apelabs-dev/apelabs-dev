@@ -34,7 +34,7 @@ instead of emailing it. A build without `PUBLIC_TURNSTILE_SITE_KEY` shows the sp
 | `src/lib/intake.ts` | Form validation, Turnstile and spam checks (shared by the Function and the tests) |
 | `functions/` | Pages Function `POST /api/diagnostic` and the no-JS error middleware |
 | `workers/intake-mailer/` | Worker that sends the one intake email (see its README for activation) |
-| `src/content/blog/` | Blog posts (Markdown). `/blog/` is indexable and in the sitemap once a post has `draft: false`; `draft: true` posts are not built |
+| `src/content/blog/` | Blog posts (Markdown). `/blog/` is in the sitemap and has `noindex` only when there are no non-draft posts. Draft posts have no generated page. |
 | `public/` | Brand-kit files (icons, manifest, `og/og-image.png`) and self-hosted Geist fonts |
 | `DESIGN.md`, `PRODUCT.md` | Visual system and product context |
 

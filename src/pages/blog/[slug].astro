@@ -46,6 +46,17 @@ const articleLd = {
   .prose {
     margin-top: 40px;
   }
+  .prose :global(ol) {
+    list-style: decimal;
+    padding-inline-start: 1.5em;
+  }
+  .prose :global(ul) {
+    list-style: disc;
+    padding-inline-start: 1.5em;
+  }
+  .prose :global(a) {
+    text-decoration-line: underline;
+  }
   .prose :global(* + *) {
     margin-top: 1em;
   }
