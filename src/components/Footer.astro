@@ -1,5 +1,6 @@
 ---
 import Logo from './Logo.astro';
+import { CONTACT } from '../lib/copy';
 import { EMAIL, FOOTER_LINKS, TAGLINE } from '../lib/site';
 ---
 
@@ -22,7 +23,7 @@ import { EMAIL, FOOTER_LINKS, TAGLINE } from '../lib/site';
       <a class="mail" href={`mailto:${EMAIL}`}>{EMAIL}</a>
     </div>
 
-    <p class="small mono">© 2026 apeLabs. Remote, serving the US.</p>
+    <p class="small mono">© 2026 apeLabs. {CONTACT.location}</p>
   </div>
 </footer>
 

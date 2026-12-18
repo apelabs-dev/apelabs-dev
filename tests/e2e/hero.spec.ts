@@ -102,6 +102,9 @@ test.describe('@hero', () => {
     const hero = page.locator(HERO);
     await expect(hero.locator('.hero-eyebrow')).toHaveText('apeLabs / business system repair');
     await expect(hero.locator('h1')).toHaveText('We fix and build the business systems small teams run on.');
+    await expect(hero.locator('h1 + .hero-examples')).toHaveText(
+      "Forms that never reach the CRM, bookings that don't sync, code that breaks without an error.",
+    );
     await expect(hero.locator('.hero-sub')).toHaveText('When something stops working and nobody notices, start with a free diagnostic.');
     await expect(hero.locator('.hero-cta')).toHaveText(CTA);
     await expect(hero.locator('.hero-cta')).toHaveAttribute('href', '#08-contact');
@@ -247,7 +250,7 @@ test.describe('@hero', () => {
       await hero.evaluate((el, text) => (el.textContent ?? '').split(text).length - 1, H1_TEXT),
       'headline text appears once',
     ).toBe(1);
-    for (const sel of ['.hero-eyebrow', '.hero-h1', '.hero-sub']) {
+    for (const sel of ['.hero-eyebrow', '.hero-h1', '.hero-examples', '.hero-sub']) {
       await expect(hero.locator(sel), sel).toHaveClass(/rt-in/);
       await expect(hero.locator(sel), sel).toHaveCSS('opacity', '1');
     }
@@ -281,7 +284,7 @@ test.describe('@hero', () => {
     const hero = page.locator(HERO);
     await expect(hero).not.toHaveClass(RT);
     await expect(hero).not.toHaveAttribute('data-reveal', /.*/);
-    for (const sel of ['.hero-eyebrow', '.hero-h1', '.hero-sub', '.hero-actions', '.hero-micro']) {
+    for (const sel of ['.hero-eyebrow', '.hero-h1', '.hero-examples', '.hero-sub', '.hero-actions', '.hero-micro']) {
       await expect(hero.locator(sel), sel).toHaveCSS('opacity', '1');
     }
     await expect(hero.locator('.rt-fx')).toHaveCount(0);
@@ -433,7 +436,7 @@ test.describe('@hero', () => {
       await expect(page.locator(HERO)).not.toHaveClass(/is-live/);
       await expect(page.locator(HERO)).not.toHaveClass(RT);
       await expect(page.locator(`${HERO} .rt-fx`)).toHaveCount(0);
-      for (const sel of ['.hero-eyebrow', '.hero-h1', '.hero-sub', '.hero-actions', '.hero-micro']) {
+      for (const sel of ['.hero-eyebrow', '.hero-h1', '.hero-examples', '.hero-sub', '.hero-actions', '.hero-micro']) {
         await expect(page.locator(`${HERO} ${sel}`), sel).toHaveCSS('opacity', '1');
       }
       await expect(page.locator(`${HERO} .hero-poster svg >> visible=true`)).toHaveCount(1);

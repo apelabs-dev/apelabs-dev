@@ -5,6 +5,7 @@
 // GitHub leads off this page, so it stays inert (aria-disabled, no href) exactly as in the deck
 // rather than shipping a dead link. Blog is live now that the first teardown is published.
 import Logo from '../Logo.astro';
+import { CONTACT } from '../../lib/copy';
 
 const LINKS = [
   { label: 'Repair', href: '#04-journey' },
@@ -46,7 +47,7 @@ const LINKS = [
         </ul>
       </nav>
       <div class="ft-end">
-        <p class="ft-small">© 2026 apeLabs. Remote, serving the US.</p>
+        <p class="ft-small">© 2026 apeLabs. {CONTACT.location}</p>
         <a class="ft-a hit" href="/privacy/">Privacy</a>
         <a class="ft-gh is-inert" aria-disabled="true"><span aria-hidden="true"></span>GitHub</a>
       </div>

@@ -1,5 +1,5 @@
 // Page titles, metas and OG text from copy/seo.md §3, plus the JSON-LD from §4.
-// Schema claims only what the visible copy already says (no address, phone, ratings or people).
+// Schema claims only what the visible copy already says (city only, no street address, phone, ratings or people).
 import { SITE_URL, EMAIL } from './site';
 import { FAQ } from './copy';
 
@@ -17,9 +17,9 @@ export const PAGES = {
   home: {
     path: '/',
     name: 'Home',
-    title: 'apeLabs | We fix and build business systems',
+    title: 'Fix broken Zapier, HubSpot & CRM automations | apeLabs',
     description:
-      'We fix and build the business systems small teams run on. Something stopped working? Start with a free diagnostic of one broken thing.',
+      'Zap, form or CRM sync stopped working? We find the broken step and fix it for a fixed price, from $150. Free diagnostic. Based in LA, working across the US.',
     ogTitle: 'We fix and build the business systems small teams run on',
     ogDescription:
       'apeLabs is a small studio. We start with repair: a free diagnostic, then a fixed quote. We also build with AI where it helps.',
@@ -66,6 +66,7 @@ export function organizationLd(): object {
     description:
       'A small studio that fixes and builds the business systems small teams run on. Repair comes first, and we build with AI where it helps.',
     email: EMAIL,
+    address: { '@type': 'PostalAddress', addressLocality: 'Los Angeles', addressRegion: 'CA', addressCountry: 'US' },
     areaServed: { '@type': 'Country', name: 'United States' },
     serviceType: [
       'Automation and integration repair',
@@ -74,7 +75,7 @@ export function organizationLd(): object {
       'AI workshop',
       'Custom workflow and integration development',
     ],
-    knowsAbout: ['Zapier', 'Make', 'n8n', 'GoHighLevel', 'HubSpot', 'Pipedrive', 'Airtable', 'QuickBooks'],
+    knowsAbout: ['Zapier', 'Make', 'n8n', 'GoHighLevel', 'HubSpot', 'Pipedrive', 'Airtable', 'Google Sheets', 'QuickBooks', 'custom code'],
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'apeLabs services',
