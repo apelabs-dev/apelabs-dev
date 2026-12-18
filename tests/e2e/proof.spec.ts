@@ -73,9 +73,9 @@ test.describe('@proof', () => {
     const rows = section.locator('article.pr3-a');
     await expect(rows).toHaveCount(KEYS.length);
     expect(await rows.evaluateAll((elements) => elements.map((el) => el.getAttribute('data-key')))).toEqual([
-      'sur9e',
       'hf',
       'mr',
+      'sur9e',
     ]);
 
     for (let row = 0; row < KEYS.length; row += 1) {

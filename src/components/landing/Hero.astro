@@ -3,6 +3,7 @@
 // quiet pocket the traces route around. The poster SVG is the same network at rest, for no-JS readers and
 // the moment before the canvas draws its first frame.
 import { posterSVG } from '../../scripts/hero/poster';
+import { HERO } from '../../lib/copy';
 
 const LABELS = ['failed', 'diagnosed', 'patched', 'verified'];
 
@@ -14,7 +15,7 @@ const wide = posterSVG({
   frameLeft: 169,
   frameWidth: 1102,
   top: 54,
-  quiet: [{ x: 169, y: 360, w: col * 4, h: 420 }],
+  quiet: [{ x: 169, y: 216, w: col * 4, h: 576 }],
   seed: 7,
   idPrefix: 'cp-w',
 });
@@ -52,6 +53,7 @@ const tall = posterSVG({
     <div class="hero-copy">
       <p class="hero-eyebrow" data-rt="block">apeLabs / business system repair</p>
       <h1 class="hero-h1" id="hero-h1" data-rt>We fix and build the business systems small teams run on.</h1>
+      <p class="hero-examples" data-rt>{HERO.examples}</p>
       <p class="hero-sub" data-rt>When something stops working and nobody notices, start with a free diagnostic.</p>
       <div class="hero-actions" data-rt="block">
         <a class="hero-cta" href="#08-contact" data-cta>Request a free diagnostic</a>
@@ -161,8 +163,15 @@ const tall = posterSVG({
     color: var(--color-paper);
     text-wrap: balance;
   }
+  .hero-examples {
+    margin-top: var(--space-5);
+    font-size: var(--t-body);
+    line-height: var(--lh-lede);
+    color: var(--color-muted);
+    text-wrap: balance;
+  }
   .hero-sub {
-    margin-top: 26px;
+    margin-top: var(--space-3);
     max-width: 35em;
     font-size: var(--t-lede);
     line-height: var(--lh-lede);
@@ -286,9 +295,6 @@ const tall = posterSVG({
     }
     .hero-copy {
       width: 100%;
-    }
-    .hero-sub {
-      margin-top: 20px;
     }
     .hero-actions {
       margin-top: 26px;
