@@ -65,50 +65,6 @@ export const SECTION = {
 
 export const PROJECTS: ProofProject[] = [
   {
-    key: 'sur9e',
-    name: 'sur9e',
-    wordmark: { src: '/assets/proof/sur9e-logo.svg', alt: 'sur9e', width: 1063, height: 234 },
-    desc: 'A local-first job-search toolkit.',
-    tag: 'public, open source',
-    links: [
-      { label: 'See sur9e', href: 'https://sur9e.com', arrow: true },
-      { label: 'GitHub', href: 'https://github.com/apelabs-dev/sur9e' },
-    ],
-    frameFill: '#131315',
-    max: 792,
-    element: {
-      src: '/assets/proof/sur9e-element.png',
-      nativeWidth: 1584,
-      nativeHeight: 400,
-      widths: [792, 1584],
-      sizes: '(min-width: 1024px) 640px, (min-width: 824px) 792px, calc(100vw - 72px)',
-      alt: 'A job report header from the sur9e app: the role, company, location and pay, scored 4.2 out of 5 with high confidence.',
-      crop: { x: 0, y: 0, w: 1584, h: 400 },
-    },
-    facts: [
-      {
-        icon: 'search-x',
-        label: 'The problem',
-        text: 'Job hunting means rereading the same postings, rewriting a CV for every role and tracking it all by hand, and most tools want your data in their cloud.',
-      },
-      {
-        icon: 'hammer',
-        label: 'What we built',
-        text: 'An open-source toolkit that runs on your own machine and drives your own AI coding agent. No accounts, no telemetry.',
-      },
-      {
-        icon: 'list-checks',
-        label: 'Key features',
-        text: 'Screens postings against your CV, dealbreakers and pay targets, tailors a CV per offer, preps interviews and tracks applications in a local web app.',
-      },
-      {
-        icon: 'users',
-        label: "Who it's for",
-        text: 'Job seekers who want AI help without handing their search history to another service.',
-      },
-    ],
-  },
-  {
     key: 'hf',
     name: 'Hermes Finances',
     lockup: 'Hermes Finances',
@@ -204,6 +160,50 @@ export const PROJECTS: ProofProject[] = [
         icon: 'pen-tool',
         label: "Who it's for",
         text: 'Anyone who designs or plans with an AI agent and would rather decide on the screen than in a chat thread.',
+      },
+    ],
+  },
+  {
+    key: 'sur9e',
+    name: 'sur9e',
+    wordmark: { src: '/assets/proof/sur9e-logo.svg', alt: 'sur9e', width: 1063, height: 234 },
+    desc: 'A local-first job-search toolkit.',
+    tag: 'public, open source',
+    links: [
+      { label: 'See sur9e', href: 'https://sur9e.com', arrow: true },
+      { label: 'GitHub', href: 'https://github.com/apelabs-dev/sur9e' },
+    ],
+    frameFill: '#131315',
+    max: 792,
+    element: {
+      src: '/assets/proof/sur9e-element.png',
+      nativeWidth: 1584,
+      nativeHeight: 400,
+      widths: [792, 1584],
+      sizes: '(min-width: 1024px) 640px, (min-width: 824px) 792px, calc(100vw - 72px)',
+      alt: 'A job report header from the sur9e app: the role, company, location and pay, scored 4.2 out of 5 with high confidence.',
+      crop: { x: 0, y: 0, w: 1584, h: 400 },
+    },
+    facts: [
+      {
+        icon: 'search-x',
+        label: 'The problem',
+        text: 'Job hunting means rereading the same postings, rewriting a CV for every role and tracking it all by hand, and most tools want your data in their cloud.',
+      },
+      {
+        icon: 'hammer',
+        label: 'What we built',
+        text: 'An open-source toolkit that runs on your own machine and drives your own AI coding agent. No accounts, no telemetry.',
+      },
+      {
+        icon: 'list-checks',
+        label: 'Key features',
+        text: 'Screens postings against your CV, dealbreakers and pay targets, tailors a CV per offer, preps interviews and tracks applications in a local web app.',
+      },
+      {
+        icon: 'users',
+        label: "Who it's for",
+        text: 'Job seekers who want AI help without handing their search history to another service.',
       },
     ],
   },

@@ -4,6 +4,7 @@
 export const HERO = {
   eyebrow: 'apeLabs / business system repair',
   h1: 'We fix and build the business systems small teams run on.',
+  examples: "Forms that never reach the CRM, bookings that don't sync, code that breaks without an error.",
   subhead:
     "When something stops working and nobody notices, start with a free diagnostic. We look at one broken thing and tell you what we found, whatever it's built on.",
   secondary: 'See what you get back',
@@ -376,13 +377,16 @@ export const FAQ = {
   ],
 };
 
+const LOCATION = 'Based in Los Angeles, working across the US.';
+
 export const CONTACT = {
   index: '07',
   label: 'Contact',
   h2: 'Got something that quietly stopped working?',
   body: "Tell us about one problem. We're a small studio, we read every request, and we answer within one business day.",
   emailLead: 'Prefer email?',
-  coverage: 'Remote, serving the US. Calls over Google Meet.',
+  location: LOCATION,
+  coverage: `${LOCATION} Calls over Google Meet.`,
   signoff: 'apeLabs',
 };
 
