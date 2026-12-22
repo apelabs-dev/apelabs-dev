@@ -221,6 +221,19 @@ describe('the whole flow', () => {
     }
   });
 
+  test('a timing answer is dropped for a finish or build request, kept for a fix or no type', async () => {
+    for (const [request_type, line] of [
+      ['Something to fix', 'First noticed: This month'],
+      ['', 'First noticed: This month'],
+      ['Something to finish', 'First noticed: (not given)'],
+      ['Something new to build', 'First noticed: (not given)'],
+    ]) {
+      const { outcome, sent } = await run(formBody({ ...valid, request_type }), { type: 'application/x-www-form-urlencoded' });
+      assert.deepEqual(outcome, { kind: 'sent' }, request_type);
+      assert.ok(sent[0].text.split('\n').includes(line), `${request_type || 'no type'}: ${line}`);
+    }
+  });
+
   test('honeypot: answers like a success, sends nothing, skips siteverify', async () => {
     const { outcome, sent, verify } = await run(formBody({ ...valid, [HONEYPOT_FIELD]: 'https://spam.example' }));
     assert.deepEqual(outcome, { kind: 'dropped' });

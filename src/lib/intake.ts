@@ -179,6 +179,8 @@ export function validate(raw: RawFields): Validated {
   if (value.tools.some((t) => !TOOL_OPTIONS.includes(t))) return { ok: false, error: 'bad_request' };
   if (value.noticed && !NOTICED_OPTIONS.includes(value.noticed)) return { ok: false, error: 'bad_request' };
   if (value.requestType && !REQUEST_TYPE_OPTIONS.includes(value.requestType)) return { ok: false, error: 'bad_request' };
+  // Without JavaScript the timing question stays visible, so an answer can come with a finish or build request.
+  if (value.requestType && value.requestType !== FIX_OPTION) value.noticed = '';
   value.tools = [...new Set(value.tools)];
 
   const fields: Partial<Record<FieldName, FieldError>> = {};
