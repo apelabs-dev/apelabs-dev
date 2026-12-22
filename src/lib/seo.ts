@@ -17,21 +17,21 @@ export const PAGES = {
   home: {
     path: '/',
     name: 'Home',
-    title: 'Fix broken Zapier, HubSpot & CRM automations | apeLabs',
+    title: 'CRM, Zapier, HubSpot Fixes & Custom Apps | apeLabs',
     description:
-      'Zap, form or CRM sync stopped working? We find the broken step and fix it for a fixed price, from $150. Free diagnostic. Based in LA, working across the US.',
+      'Zapier, HubSpot or CRM sync broken? We fix it, finish stalled projects and build custom apps. Free diagnostic. Repairs from $150. LA-based, US-wide.',
     ogTitle: 'We fix and build the business systems small teams run on',
     ogDescription:
-      'apeLabs is a small studio. We start with repair: a free diagnostic, then a fixed quote. We also build with AI where it helps.',
+      'We fix broken workflows, finish stalled projects and build custom portals, internal tools and integrations. Start with a free diagnostic.',
   },
   diagnostic: {
     path: '/diagnostic/',
     name: 'Free diagnostic',
-    title: 'Free diagnostic for a broken automation | apeLabs',
+    title: 'Free diagnostic, workflow fixes and custom apps | apeLabs',
     description:
-      "Request a free, bounded look at one broken workflow. You get a written note on what's broken and one fixed quote. No passwords needed.",
+      'Show us a broken or unfinished workflow, or tell us what you want to build. The diagnostic is free. You get a written note and a quote before any work starts.',
     ogTitle: 'Request a free diagnostic',
-    ogDescription: 'Tell us about one problem. A person reads it and replies within one business day.',
+    ogDescription: 'Tell us what needs to be fixed or built. We reply within one business day.',
   },
   blog: {
     path: '/blog/',
@@ -64,16 +64,17 @@ export function organizationLd(): object {
     logo: `${SITE_URL}/icon-512.png`,
     image: `${SITE_URL}/og/og-image.png`,
     description:
-      'A small studio that fixes and builds the business systems small teams run on. Repair comes first, and we build with AI where it helps.',
+      'We fix broken workflows, finish stalled projects and build custom portals, internal tools and integrations. Start with a free diagnostic.',
     email: EMAIL,
     address: { '@type': 'PostalAddress', addressLocality: 'Los Angeles', addressRegion: 'CA', addressCountry: 'US' },
     areaServed: { '@type': 'Country', name: 'United States' },
     serviceType: [
+      'Custom apps: portals, internal tools and integrations',
       'Automation and integration repair',
+      'Completion of stalled workflows and apps',
       'AI systems setup',
       'Second opinion on an app or critical flow',
       'AI workshop',
-      'Custom workflow and integration development',
     ],
     knowsAbout: ['Zapier', 'Make', 'n8n', 'GoHighLevel', 'HubSpot', 'Pipedrive', 'Airtable', 'Google Sheets', 'QuickBooks', 'custom code'],
     hasOfferCatalog: {
@@ -85,7 +86,7 @@ export function organizationLd(): object {
           itemOffered: {
             '@type': 'Service',
             name: 'Free diagnostic',
-            description: 'A free, bounded look at one problem, with a written note and one fixed quote.',
+            description: 'A free look at one workflow or app idea, with a written note. Repairs get one fixed quote. Custom apps are quoted once the first version is scoped.',
           },
         },
         {
@@ -96,6 +97,14 @@ export function organizationLd(): object {
             price: '150',
             priceCurrency: 'USD',
             description: 'Repairs start at $150. Fixed quote before work.',
+          },
+        },
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Custom apps and unfinished projects',
+            description: 'We quote portals, internal tools, integrations and unfinished work after a free diagnostic, once the scope is clear.',
           },
         },
         {

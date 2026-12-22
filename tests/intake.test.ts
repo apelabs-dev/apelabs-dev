@@ -5,6 +5,7 @@ import {
   HONEYPOT_FIELD,
   LIMITS,
   MAX_BODY_BYTES,
+  REQUEST_TYPE_OPTIONS,
   SITEVERIFY_URL,
   TURNSTILE_FIELD,
   UNVERIFIED_PREFIX,
@@ -132,10 +133,29 @@ describe('validation', () => {
   test('values outside the offered options are refused', () => {
     assert.deepEqual(v({ ...valid, tools: ['Zapier', 'Salesforce'] }), { ok: false, error: 'bad_request' });
     assert.deepEqual(v({ ...valid, noticed: 'Yesterday' }), { ok: false, error: 'bad_request' });
+    assert.deepEqual(v({ ...valid, request_type: 'Something else' }), { ok: false, error: 'bad_request' });
+    assert.deepEqual(v({ ...valid, request_type: 'BUILD' }), { ok: false, error: 'bad_request' });
+  });
+
+  test('the request type is optional: each option, a blank and a missing field all pass', () => {
+    assert.equal(REQUEST_TYPE_OPTIONS.length, 3);
+    for (const request_type of REQUEST_TYPE_OPTIONS) {
+      const r = v({ ...valid, request_type });
+      assert.ok(r.ok, request_type);
+      assert.equal(r.value.requestType, request_type);
+    }
+    for (const fields of [{ ...valid, request_type: '' }, valid]) {
+      const r = v(fields);
+      assert.ok(r.ok);
+      assert.equal(r.value.requestType, '');
+    }
   });
 
   test('a single-value field sent twice is refused', () => {
     assert.deepEqual(v({ ...valid, name: ['a', 'b'] }), { ok: false, error: 'bad_request' });
+    const [fix, , build] = REQUEST_TYPE_OPTIONS;
+    assert.deepEqual(v({ ...valid, request_type: [fix, build] }), { ok: false, error: 'bad_request' });
+    assert.deepEqual(v({ ...valid, request_type: [fix, fix] }), { ok: false, error: 'bad_request' });
   });
 
   test('over-long fields are refused as too large', () => {
@@ -171,6 +191,34 @@ describe('the whole flow', () => {
   test('JSON posts take the same path', async () => {
     const { outcome } = await run(JSON.stringify(valid), { type: 'application/json' });
     assert.deepEqual(outcome, { kind: 'sent' });
+  });
+
+  test('a page cached before the request type existed still gets through, as a form and as JSON', async () => {
+    assert.ok(!('request_type' in valid));
+    for (const [type, body] of [
+      ['application/x-www-form-urlencoded', formBody(valid)],
+      ['application/json', JSON.stringify(valid)],
+    ]) {
+      const { outcome, sent } = await run(body, { type });
+      assert.deepEqual(outcome, { kind: 'sent' }, type);
+      assert.equal(sent.length, 1);
+      assert.equal(sent[0].subject, 'Diagnostic request: Harbor Plumbing');
+      assert.match(sent[0].text, /^Request type: \(not given\)$/m);
+    }
+  });
+
+  test('the request type reaches the email from a form post and from JSON', async () => {
+    const fields = { ...valid, request_type: 'Something new to build', noticed: '' };
+    for (const [type, body] of [
+      ['application/x-www-form-urlencoded', formBody(fields)],
+      ['application/json', JSON.stringify(fields)],
+    ]) {
+      const { outcome, sent } = await run(body, { type });
+      assert.deepEqual(outcome, { kind: 'sent' }, type);
+      assert.equal(sent[0].subject, 'Custom app diagnostic request: Harbor Plumbing');
+      assert.match(sent[0].text, /^Request type: BUILD$/m);
+      assert.match(sent[0].text, /^First noticed: \(not given\)$/m);
+    }
   });
 
   test('honeypot: answers like a success, sends nothing, skips siteverify', async () => {
@@ -240,6 +288,39 @@ describe('message', () => {
     assert.match(m.text, /First noticed: This month/);
     assert.match(m.text, /Anything else: \(not given\)/);
     assert.match(m.text, /Received: 2026-10-30T12:00:00.000Z/);
+  });
+
+  const message = (request_type: string, verified = true, business = valid.business) => {
+    const r = validate(parseBody('application/x-www-form-urlencoded', formBody({ ...valid, request_type, business }))!);
+    assert.ok(r.ok);
+    return formatMessage(r.value, new Date('2026-10-30T12:00:00Z'), verified);
+  };
+
+  test('line 2 carries the request type; only a build changes the subject', () => {
+    for (const [option, code, prefix] of [
+      ['Something to fix', 'FIX', 'Diagnostic request: '],
+      ['Something to finish', 'FINISH', 'Diagnostic request: '],
+      ['Something new to build', 'BUILD', 'Custom app diagnostic request: '],
+      ['', '(not given)', 'Diagnostic request: '],
+    ]) {
+      const m = message(option);
+      assert.deepEqual(m.text.split('\n').slice(0, 3), [
+        'New free diagnostic request from apelabs.dev',
+        `Request type: ${code}`,
+        '',
+      ]);
+      assert.equal(m.subject, `${prefix}Harbor Plumbing`);
+    }
+  });
+
+  test('the unverified mark and the 160 cap still apply to a build', () => {
+    const m = message('Something new to build', false, 'B'.repeat(LIMITS.business));
+    assert.ok(m.subject.startsWith(`${UNVERIFIED_PREFIX}Custom app diagnostic request: BBB`));
+    assert.equal(m.subject.length, 160);
+  });
+
+  test('the description sits under its own heading', () => {
+    assert.ok(message('').text.includes(`\nWhat the requester needs:\n${valid.problem}\n`));
   });
 });
 

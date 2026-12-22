@@ -6,14 +6,23 @@
 // all but the first on load. Opening is the browser's own work, and the answer's height animates
 // through ::details-content where that is supported.
 import type { Item } from '../../scripts/sections/faq';
+import { FAQ } from '../../lib/copy';
+
+/** An answer the landing shares word for word with the deck's FAQ. A question that is not there fails the build. */
+const shared = (q: string): string => {
+  const item = FAQ.items.find((i) => i.q === q);
+  if (!item) throw new Error(`No FAQ item in copy.ts: ${q}`);
+  return item.a;
+};
+// The landing sets the tools answer as two paragraphs: the list, then the fit line.
+const [toolList, toolFit] = shared('Which tools do you work with?').split(/(?<=custom code\.) /);
 
 const ITEMS: Item[] = [
   {
     id: 0,
     q: 'What do I get from the free diagnostic?',
     a: [
-      "A short written note on what's broken and the likely fix, plus one fixed quote. The note is yours either way.",
-      "We look at one broken thing and tell you what we found, whatever it's built on.",
+      shared('What do I get from the free diagnostic?'),
       "If it's a fit for a free diagnostic, we'll send a link to book a short call over Google Meet.",
       'A short screen-share call where you drive and we look. No passwords needed.',
     ],
@@ -21,7 +30,7 @@ const ITEMS: Item[] = [
   {
     id: 1,
     q: 'What costs money?',
-    a: ['The repair, after you approve the fixed quote. Repairs start at $150. The diagnostic is free.'],
+    a: [shared('What costs money?')],
   },
   {
     id: 2,
@@ -37,7 +46,7 @@ const ITEMS: Item[] = [
     q: 'Do you need my passwords?',
     a: [
       'No, and please never send them. The diagnostic is a screen-share where you drive.',
-      'For paid work we ask you to add a named user with limited access, and we remove it when we hand over.',
+      'For paid work we ask you to add a temporary user with limited access, and you remove it after the handoff.',
       'We never take shared logins, owner seats, billing access or exports of your customer data.',
       "If we need something sensitive later, we'll tell you how to share it safely.",
     ],
@@ -57,27 +66,19 @@ const ITEMS: Item[] = [
   },
   {
     id: 6,
-    q: 'Do you build new things, or only repair?',
-    a: [],
-    list: [
-      'Something is broken: repair.',
-      "Something doesn't exist yet: a build, or an AI systems setup.",
-      'It works now and you want it to stay that way: the care plan, after a repair.',
-    ],
+    q: 'How can you help my business?',
+    a: [shared('How can you help my business?')],
   },
   {
     id: 7,
     q: 'Which tools do you work with?',
-    a: [
-      "Zapier, Make, n8n, GoHighLevel, HubSpot, Pipedrive, Airtable, Google Sheets, QuickBooks, payment tools and custom code. If yours isn't listed, ask.",
-      "If it's outside what we can fix, we'll say so in the first reply.",
-    ],
+    a: [toolList, toolFit],
   },
   {
     id: 8,
     q: 'What do you not do?',
     a: [
-      '24/7 on-call, full database migrations, marketing, ads or SEO work, and hardware repair.',
+      '24/7 on-call, full database migrations, hardware repair, web design, marketing, ads or SEO.',
       'Also: rebuilding a whole platform inside a fix, and live payment or ledger changes without a sandbox test.',
       'Anything outside the quote gets its own quote.',
     ],
@@ -101,15 +102,9 @@ const ITEMS: Item[] = [
               <span class="fq-mark" aria-hidden="true" />
             </summary>
             <div class="fq-a" role="region" aria-labelledby={`fq-q${item.id}`}>
-              {item.list ? (
-                <ul class="fq-list-a">
-                  {item.list.map((line) => (
-                    <li>{line}</li>
-                  ))}
-                </ul>
-              ) : (
-                item.a.map((line) => <p>{line}</p>)
-              )}
+              {item.a.map((line) => (
+                <p>{line}</p>
+              ))}
             </div>
           </details>
         ))
@@ -289,34 +284,8 @@ const ITEMS: Item[] = [
   .fq-a p:not(:last-child) {
     padding-bottom: 10px;
   }
-  .fq-list-a {
-    display: grid;
-    gap: 8px;
-    max-width: 40em;
-    margin: 0;
-    padding: 0 48px 26px 0;
-    list-style: none;
-  }
-  .fq-list-a li {
-    position: relative;
-    padding-left: 18px;
-    font-size: 15px;
-    line-height: 1.6;
-    color: var(--color-text-2);
-    text-wrap: pretty;
-  }
-  .fq-list-a li::before {
-    content: '';
-    position: absolute;
-    left: 2px;
-    top: 0.8em;
-    width: 6px;
-    height: 1px;
-    background: var(--color-text-3);
-  }
   @media (max-width: 560px) {
-    .fq-a p,
-    .fq-list-a {
+    .fq-a p {
       padding-right: 0;
     }
   }

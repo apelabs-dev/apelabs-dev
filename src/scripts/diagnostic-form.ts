@@ -2,6 +2,7 @@
 // and the server answers with a page. With it: inline errors, Turnstile loaded only when the form is
 // near the viewport or focused, a JSON post, and the deck's confirmation shown in place.
 import { isEmail } from '../lib/email';
+import { initRequestType } from './request-type';
 
 interface Turnstile {
   render(el: HTMLElement, opts: Record<string, unknown>): string;
@@ -44,6 +45,7 @@ function enhance(form: HTMLFormElement) {
     send: form.querySelector<HTMLElement>('[data-form-error="send"]')!,
   };
   form.noValidate = true;
+  initRequestType(form);
 
   const value = (name: string) => (form.elements.namedItem(name) as HTMLInputElement | null)?.value.trim() ?? '';
   const toolsChecked = () => form.querySelectorAll('input[name="tools"]:checked').length > 0 || value('tools_other') !== '';

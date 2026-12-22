@@ -1,4 +1,7 @@
-// Approved deck §3. Full service lines stay in server-rendered disclosures.
+// Approved deck §3. Full service lines stay in server-rendered disclosures. Build-time only: nothing here ships
+// to the browser, so it can read the shared copy.
+import { SERVICES } from '../../lib/copy';
+
 export interface Service {
   id: 'setup' | 'opinion' | 'build' | 'workshop';
   name: string;
@@ -8,7 +11,17 @@ export interface Service {
   detail: string;
 }
 
+const [customApps] = SERVICES.menu;
+
 export const services: readonly Service[] = [
+  {
+    id: 'build',
+    name: customApps.name,
+    price: customApps.price,
+    slot: 'services-custom-builds',
+    line: customApps.text,
+    detail: '',
+  },
   {
     id: 'setup',
     name: 'AI systems setup',
@@ -26,14 +39,6 @@ export const services: readonly Service[] = [
     detail: '',
   },
   {
-    id: 'build',
-    name: 'Custom builds',
-    price: 'quote only',
-    slot: 'services-custom-builds',
-    line: "For when the thing you need doesn't exist yet. We start with the free diagnostic, then send a quote for the build before any work starts. We build with AI where it helps.",
-    detail: '',
-  },
-  {
     id: 'workshop',
     name: 'AI workshop',
     price: '$400',
@@ -48,8 +53,8 @@ export const treatment = 'Deliverable diagram';
 export const note = 'Illustration · sample data';
 
 export const label = 'More services';
-export const heading = "Repair is how most people start. Here's what else we do.";
-export const lede = 'We also build, and we build with AI where it helps.';
+export const heading = SERVICES.h2;
+export const lede = SERVICES.intro;
 export const after = {
   text: "Not sure which one you need? Start with the diagnostic and we'll point you to the right one.",
   cta: 'Request a free diagnostic',
@@ -57,11 +62,7 @@ export const after = {
   moreLabel: 'More about the services',
   lead: 'Each of these is a small, scoped job, and you see the price first.',
   question: 'Which fits?',
-  items: [
-    'Something is broken: repair.',
-    "Something doesn't exist yet: a build, or an AI systems setup.",
-    'It works now and you want it to stay that way: the care plan, after a repair.',
-  ],
+  items: SERVICES.fits.map((f) => `${f.when}: ${f.then}`),
 };
 
 export const escapeHTML = (s: unknown): string =>

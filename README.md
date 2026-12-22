@@ -1,6 +1,6 @@
 # apelabs.dev
 
-The apeLabs website: business system repair for small teams. A static Astro 6 + Tailwind 4 site on
+The apeLabs website: fixes, unfinished projects and custom apps for small business systems. A static Astro 6 + Tailwind 4 site on
 Cloudflare Pages, with one Pages Function for the free-diagnostic form and a separate mailer Worker.
 
 ```

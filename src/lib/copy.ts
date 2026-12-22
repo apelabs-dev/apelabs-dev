@@ -1,12 +1,12 @@
-// Approved site copy (copy deck 2026-10-30), verbatim. Structured here so sections,
+// Approved site copy (copy deck 2026-10-30, updated 2026-12-22), verbatim. Structured here so sections,
 // subpages and JSON-LD render identical text. Do not edit wording without a deck change.
 
 export const HERO = {
   eyebrow: 'apeLabs / business system repair',
   h1: 'We fix and build the business systems small teams run on.',
-  examples: "Forms that never reach the CRM, bookings that don't sync, code that breaks without an error.",
+  examples: "A lead that never reaches your CRM, a workflow left unfinished, or a custom portal for your team's operations.",
   subhead:
-    "When something stops working and nobody notices, start with a free diagnostic. We look at one broken thing and tell you what we found, whatever it's built on.",
+    "Start with a free diagnostic. Tell us what needs fixing, what got stuck or what you'd like to build.",
   secondary: 'See what you get back',
   microline: 'Free. No passwords needed. We reply within one business day.',
 };
@@ -63,7 +63,7 @@ export const REPAIR = {
   tools:
     'We work on what you already run: Zapier, Make, n8n, GoHighLevel, HubSpot, Pipedrive, Airtable, Google Sheets, QuickBooks, payment tools, and custom code.',
   toolNames: ['Zapier', 'Make', 'n8n', 'GoHighLevel', 'HubSpot', 'Pipedrive', 'Airtable', 'Google Sheets', 'QuickBooks', 'payment tools', 'custom code'],
-  otherStack: "Built on something else? Send it anyway. If it's outside what we can fix, we'll say so in the first reply.",
+  otherStack: "Using a tool we didn't list? Ask us anyway. We'll help as much as we can, and if part of it is outside of our scope, we'll let you know right away.",
   how: [
     'You get a fixed quote before any work starts. Repairs start at $150.',
     'We agree a written acceptance check in advance.',
@@ -75,9 +75,10 @@ export const REPAIR = {
 export const SERVICES = {
   index: '02',
   label: 'More services',
-  h2: "Repair is how most people start. Here's what else we do.",
-  intro: 'We also build, and we build with AI where it helps. Each of these is a small, scoped job, and you see the price first.',
+  h2: 'Custom apps and unfinished projects',
+  intro: 'We build new tools and integrations or pick up your unfinished work. Either way, you see the quote before work begins.',
   menu: [
+    { name: 'Custom apps', price: 'quote only', text: "We build portals, internal tools and integrations, and can finish one that's already underway. Start with the free diagnostic. We quote the work once we've scoped the first version, and use AI where it helps." },
     {
       name: 'AI systems setup',
       price: 'from $300',
@@ -85,14 +86,14 @@ export const SERVICES = {
     },
     { name: 'Second opinion', price: '$250', text: "Someone built you a small app or a critical flow, and you want to know if it holds up. We review one of them and send written findings in three days: what's solid, what's risky, and what we'd change." },
     { name: 'AI workshop', price: '$400', text: "Two hours for your team, up to ten people, built around the tools you already use. Bring the tasks your team repeats every week, and we work through where AI helps with them and where it doesn't." },
-    { name: 'Custom builds', price: 'quote only', text: "For when the thing you need doesn't exist yet. We start with the free diagnostic, then send a quote for the build before any work starts. We build with AI where it helps." },
   ],
   notSure: "Not sure which one you need? Start with the diagnostic and we'll point you to the right one.",
   fitsLabel: 'Which fits?',
   fits: [
-    { when: 'Something is broken', then: 'repair.' },
-    { when: "Something doesn't exist yet", then: 'a build, or an AI systems setup.' },
-    { when: 'It works now and you want it to stay that way', then: 'the care plan, after a repair.' },
+    { when: 'Something broke', then: 'tell us where it stops.' },
+    { when: 'Something stalled', then: 'show us what already works.' },
+    { when: 'You need something new', then: 'tell us what it should do.' },
+    { when: 'You want to keep a repair working', then: 'ask about the care plan after a paid repair.' },
   ],
 };
 
@@ -100,8 +101,8 @@ export const DIAGNOSTIC_COPY = {
   index: '03',
   label: 'Free diagnostic',
   h2: 'Request a free diagnostic',
-  lead: "Tell us about one problem. We'll take a free, bounded look and send you a short written note on what's broken, plus one fixed quote if you want it fixed.",
-  lookAtLabel: 'What we look at:',
+  lead: "Tell us about your idea, your company goals and what you'd like to improve. On a short call, you show us how the work runs now or talk us through the app you have in mind.",
+  lookAtLabel: 'What we will check for:',
   lookAt: [
     'The trigger, and whether it fires',
     'Permissions, logins and tokens',
@@ -110,11 +111,12 @@ export const DIAGNOSTIC_COPY = {
     'Webhooks and error paths',
     'Whether anyone gets alerted when a step fails',
   ],
+  lookAtBuild: 'For a custom app, we talk through who will use it and which tools it needs to connect to.',
   getBackLabel: 'What you get back:',
   getBack: [
-    "A short written note: what's broken and the likely fix.",
-    'One fixed quote for the repair.',
-    'The note is yours to keep, with no obligation. The repair is quoted separately.',
+    "A short written note on what we found or what we'd build.",
+    "One fixed quote for a repair. A custom app is quoted once we've scoped its first version.",
+    'The note is yours to keep, with no obligation.',
   ],
   dontNeedLabel: "What we don't need:",
   dontNeed:
@@ -152,13 +154,22 @@ export const FORM_COPY = {
     ],
     other: 'Other (type it)',
   },
-  problem: {
-    label: 'What should happen, and what happens instead? Who or what does it affect?',
-    placeholder:
-      "When someone books online, they should land in the CRM and get a text. About half don't, and we only find out when they call.",
-    helper: 'Plain words are fine. One problem per request.',
+  requestType: {
+    label: 'What do you need help with?',
+    options: ['Something to fix', 'Something to finish', 'Something new to build'],
   },
-  noticed: { label: 'When did you first notice it?', options: ['This week', 'This month', 'Longer ago', 'Not sure'] },
+  problem: {
+    label: 'What do you need this software to do?',
+    placeholder:
+      'For example: Customers should be able to book online, and the office should see the booking in the CRM.',
+    helper: 'For a custom app, tell us who will use it and what they need to do. For a fix or unfinished project, tell us where it gets stuck. One request at a time.',
+  },
+  noticed: {
+    label: 'When did it first stop working?',
+    /** Shown only until the form script runs; with it, the question itself shows for a fix only. */
+    noJsHelper: 'For fixes only. Leave this blank for a custom app.',
+    options: ['This week', 'This month', 'Longer ago', 'Not sure'],
+  },
   extra: { label: 'Anything else we should know?' },
   spam: { label: "Checking you're a person" },
   submit: 'Send my request',
@@ -166,7 +177,7 @@ export const FORM_COPY = {
     "Please don't include passwords, API keys or customer data. If we need something sensitive later, we'll tell you how to share it safely.",
   confirmation: {
     heading: "Got it. We'll be in touch within one business day.",
-    body: "A person at apeLabs will read your request and reply to the email you gave us. If it's a fit for a free diagnostic, we'll send a link to book a short call over Google Meet.",
+    body: "We'll reply to the email you gave us. If it's a fit for a free diagnostic, we'll send a link to book a short Google Meet call.",
     until: "Until then, please don't send passwords or customer data. We won't ask for them.",
     signoff: 'apeLabs',
   },
@@ -262,7 +273,7 @@ export const PROOF = {
           term: "How it's checked",
           text: 'CI runs the non-browser test suite and a privacy scan on every push. A nightly job runs a real-browser suite with layout and number checks.',
         },
-        { term: 'Status', text: 'public beta, version 0.2.5. No users or revenue claimed. One household, US banks only.' },
+        { term: 'Status', text: 'public beta, version 0.8.1. No users or revenue claimed. One household, US banks only.' },
       ],
     },
   ],
@@ -273,21 +284,21 @@ export const PROOF = {
 export const PROCESS = {
   index: '05',
   label: 'Process',
-  h2: 'How a repair runs, from request to handoff.',
+  h2: 'From a free diagnostic to handoff.',
   steps: [
     { name: 'Request.', text: 'Send the form. We read it and reply within one business day.' },
     { name: 'Inspect.', text: 'A short screen-share call where you drive and we look. No passwords needed.' },
     {
       name: 'Finding and quote.',
-      text: "A written note on what's broken, plus one fixed quote. The note is yours to keep, with no obligation.",
+      text: "You get a short written note. It's yours to keep, with no obligation. A repair gets one fixed quote. A custom app is quoted once we've scoped its first version.",
     },
     {
-      name: 'Repair.',
-      text: "You approve the quote and the acceptance check. You add a named user with limited access, we fix the problem, and we remove that user when we're done. Jobs under $500 are paid upfront; larger jobs are half upfront.",
+      name: 'Work.',
+      text: 'You approve the quote and the acceptance check. If we need access, you add a temporary user with limited access. You remove that user after the handoff. Jobs under $500 are paid upfront; larger jobs are half upfront.',
     },
     {
       name: 'Rerun and handoff.',
-      text: 'We run the check we agreed on, show you it passes, and hand over what we changed. If the same issue comes back within 14 days, we fix it at no charge.',
+      text: 'We run the check we agreed on, show you the result and hand over the work. If the same issue comes back within 14 days of a repair, we fix it at no charge.',
     },
   ],
   strip: ['failed', 'diagnosed', 'patched', 'verified'],
@@ -300,11 +311,11 @@ export const FAQ = {
   items: [
     {
       q: 'What do I get from the free diagnostic?',
-      a: "A free, bounded look at one problem over a screen-share. Afterwards you get a short written note on what's broken and the likely fix, plus one fixed quote for the repair. The note is yours whether or not you hire us.",
+      a: "A free look at one workflow or app idea over a screen-share. You get a short written note, and it's yours whether or not you hire us. A repair gets one fixed quote. A custom app is quoted once we've scoped its first version.",
     },
     {
       q: 'What costs money?',
-      a: 'The repair itself, after you approve the fixed quote. Repairs start at $150. AI systems setup, second opinions, workshops, custom builds and the care plan are paid too. The diagnostic is free.',
+      a: "The diagnostic is free. Repairs start at $150. A custom app is quoted once we've scoped its first version. You see the price before any work starts. AI systems setup, second opinions, workshops and the care plan are paid services.",
     },
     {
       q: 'How do you price repairs?',
@@ -312,15 +323,15 @@ export const FAQ = {
     },
     {
       q: 'Which tools do you work with?',
-      a: "Zapier, Make, n8n, GoHighLevel, HubSpot, Pipedrive, Airtable, Google Sheets, QuickBooks, payment tools and custom code. If yours isn't listed, ask. If we can't fix it, we'll tell you in the first reply.",
+      a: "Zapier, Make, n8n, GoHighLevel, HubSpot, Pipedrive, Airtable, Google Sheets, QuickBooks, payment tools and custom code. If yours isn't listed, ask us anyway. We'll help as much as we can, and if part of it is outside of our scope, we'll let you know right away.",
     },
     {
       q: 'Do you need my passwords?',
-      a: 'No, and please never send them. The diagnostic is a screen-share where you drive. For paid work we ask you to add a named user with limited access, and we remove it when we hand over. We never take shared logins, owner seats, billing access or exports of your customer data.',
+      a: 'No, and please never send them. The diagnostic is a screen-share where you drive. For paid work we ask you to add a temporary user with limited access, and you remove it after the handoff. We never take shared logins, owner seats, billing access or exports of your customer data.',
     },
     {
       q: 'Is my data safe?',
-      a: "We keep access to the minimum, avoid copying customer data, and only work inside the systems the repair needs. For finance-sector systems we test on a sandbox or a copy first. We don't claim any security audit or certification.",
+      a: "We keep access to the minimum, avoid copying customer data, and only work inside the systems the job needs. For finance-sector systems we test on a sandbox or a copy first. We don't claim any security audit or certification.",
     },
     {
       q: 'How long does a repair take?',
@@ -336,7 +347,7 @@ export const FAQ = {
     },
     {
       q: 'What do you not do?',
-      a: '24/7 on-call, rebuilding a whole platform inside a fix, full database migrations, live payment or ledger changes without a sandbox test, marketing, ads or SEO work, and hardware repair. Anything outside the quote gets its own quote.',
+      a: "We don't do 24/7 on-call, full database migrations, hardware repair, web design, marketing, ads or SEO. We don't fold a platform rebuild into a fix or make live payment or ledger changes without a sandbox test. Anything outside the quote gets its own quote.",
     },
     {
       q: 'Is there support after the fix?',
@@ -347,8 +358,8 @@ export const FAQ = {
       a: 'apeLabs is a small studio. We work remotely with US clients. This site shows no people or logos, and everything on it is either something we built or something labeled as a sample.',
     },
     {
-      q: 'Do you build new things, or only repair?',
-      a: 'Both. Repair is where most people start. We also build with AI where it helps, set up AI workflows, and take on custom builds by quote after a diagnostic. See More services above.',
+      q: 'How can you help my business?',
+      a: 'We can fix a broken workflow, finish a project that stalled, or build a custom app such as a portal, an internal tool or an integration. If you already have something drafted, we work with it. Start with a free diagnostic. You see a quote before any work starts.',
     },
     {
       q: 'How do you use AI in your own work?',
@@ -360,7 +371,7 @@ export const FAQ = {
     },
     {
       q: 'Do you work with individuals?',
-      a: "Mostly small teams, about 5 to 50 people. If you're on your own and something is broken, ask anyway, and we'll tell you whether it's a fit.",
+      a: "Mostly small teams, about 5 to 50 people. If you're on your own, you can still ask and we'll tell you whether it's a fit.",
     },
     {
       q: "What's a second opinion?",
@@ -382,8 +393,8 @@ const LOCATION = 'Based in Los Angeles, working across the US.';
 export const CONTACT = {
   index: '07',
   label: 'Contact',
-  h2: 'Got something that quietly stopped working?',
-  body: "Tell us about one problem. We're a small studio, we read every request, and we answer within one business day.",
+  h2: 'Tell us about the project',
+  body: 'What needs to be fixed, finished or built? We read every request and answer within one business day.',
   emailLead: 'Prefer email?',
   location: LOCATION,
   coverage: `${LOCATION} Calls over Google Meet.`,

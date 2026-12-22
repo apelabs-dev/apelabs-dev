@@ -24,6 +24,11 @@ export const LIMITS = {
 
 export const TOOL_OPTIONS: readonly string[] = FORM_COPY.tools.options;
 export const NOTICED_OPTIONS: readonly string[] = FORM_COPY.noticed.options;
+export const REQUEST_TYPE_OPTIONS: readonly string[] = FORM_COPY.requestType.options;
+/** Short codes for the email, in the order of REQUEST_TYPE_OPTIONS. */
+const REQUEST_TYPE_CODES = ['FIX', 'FINISH', 'BUILD'] as const;
+/** The option that makes "when did it stop working" a sensible question. */
+export const FIX_OPTION = REQUEST_TYPE_OPTIONS[REQUEST_TYPE_CODES.indexOf('FIX')];
 
 export type FieldName = 'name' | 'email' | 'business' | 'tools' | 'problem';
 export type FieldError = 'required' | 'email';
@@ -36,6 +41,8 @@ export interface Submission {
   business: string;
   tools: string[];
   toolsOther: string;
+  /** One of REQUEST_TYPE_OPTIONS, or '' when it was left blank or the page predates the question. */
+  requestType: string;
   problem: string;
   noticed: string;
   extra: string;
@@ -143,7 +150,7 @@ type Validated =
 export function validate(raw: RawFields): Validated {
   const one = (key: string) => (raw.get(key) ?? [])[0] ?? '';
   // More than one value for a single-value field is not something our form sends.
-  for (const key of ['name', 'email', 'business', 'tools_other', 'problem', 'noticed', 'extra']) {
+  for (const key of ['name', 'email', 'business', 'tools_other', 'request_type', 'problem', 'noticed', 'extra']) {
     if ((raw.get(key) ?? []).length > 1) return { ok: false, error: 'bad_request' };
   }
 
@@ -153,6 +160,7 @@ export function validate(raw: RawFields): Validated {
     business: oneLine(one('business')),
     tools: (raw.get('tools') ?? []).map(oneLine).filter(Boolean),
     toolsOther: oneLine(one('tools_other')),
+    requestType: oneLine(one('request_type')),
     problem: clean(one('problem')),
     noticed: oneLine(one('noticed')),
     extra: oneLine(one('extra')),
@@ -170,6 +178,7 @@ export function validate(raw: RawFields): Validated {
 
   if (value.tools.some((t) => !TOOL_OPTIONS.includes(t))) return { ok: false, error: 'bad_request' };
   if (value.noticed && !NOTICED_OPTIONS.includes(value.noticed)) return { ok: false, error: 'bad_request' };
+  if (value.requestType && !REQUEST_TYPE_OPTIONS.includes(value.requestType)) return { ok: false, error: 'bad_request' };
   value.tools = [...new Set(value.tools)];
 
   const fields: Partial<Record<FieldName, FieldError>> = {};
@@ -227,8 +236,11 @@ export const UNVERIFIED_PREFIX = '[no spam check] ';
 
 export function formatMessage(s: Submission, receivedAt: Date, verified = true): IntakeMessage {
   const tools = [...s.tools, ...(s.toolsOther ? [`Other: ${s.toolsOther}`] : [])].join(', ');
+  const requestType = REQUEST_TYPE_CODES[REQUEST_TYPE_OPTIONS.indexOf(s.requestType)];
+  const prefix = requestType === 'BUILD' ? 'Custom app diagnostic request: ' : 'Diagnostic request: ';
   const lines = [
     'New free diagnostic request from apelabs.dev',
+    `Request type: ${requestType ?? '(not given)'}`,
     '',
     `Name: ${s.name}`,
     `Email: ${s.email}`,
@@ -237,7 +249,7 @@ export function formatMessage(s: Submission, receivedAt: Date, verified = true):
     `First noticed: ${s.noticed || '(not given)'}`,
     `Anything else: ${s.extra || '(not given)'}`,
     '',
-    'What should happen, and what happens instead:',
+    'What the requester needs:',
     s.problem,
     '',
     `Received: ${receivedAt.toISOString()}`,
@@ -245,7 +257,7 @@ export function formatMessage(s: Submission, receivedAt: Date, verified = true):
     'Retention: delete after 90 days unless we work together (privacy note).',
   ];
   return {
-    subject: `${verified ? '' : UNVERIFIED_PREFIX}Diagnostic request: ${s.business}`.slice(0, 160),
+    subject: `${verified ? '' : UNVERIFIED_PREFIX}${prefix}${s.business}`.slice(0, 160),
     text: lines.join('\n'),
     replyTo: s.email,
   };

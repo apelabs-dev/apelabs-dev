@@ -1,6 +1,7 @@
 import { reducedMotion } from '../lib/island';
 import { isEmail } from '../../lib/email';
 import { FORM_ERRORS } from '../../lib/copy';
+import { initRequestType } from '../request-type';
 
 type Widget = {
   render(slot: HTMLElement, options: Record<string, unknown>): string;
@@ -43,6 +44,7 @@ export function init(root: Element): void {
   const value = (name: string) => control(name).value.trim();
   control('name').disabled = false;
   form.noValidate = true;
+  initRequestType(form);
   full.hidden = true;
   well.hidden = false;
   section.dataset.step = 'well';

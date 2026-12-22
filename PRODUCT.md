@@ -1,7 +1,8 @@
 # PRODUCT.md — apeLabs
 
 Product truth for design work on apelabs.dev. Visual decisions live in DESIGN.md.
-Sources: positioning (locked 2026-10-27), the approved site copy deck (2026-10-30), the site direction brief.
+Sources: positioning (locked 2026-10-27; three jobs with equal standing since 2026-12-18), the approved site copy deck
+(2026-10-30, updated 2026-12-22), the site direction brief.
 
 ## What it is
 
@@ -17,13 +18,10 @@ cold or a record goes missing. Individuals can ask; there is no section for them
 
 ## The offer
 
-- Front door: a **free diagnostic**, a free, bounded look at one problem (no numeric cap is stated). The visitor
-  gets a short written note on what's broken and one fixed quote.
-- **Repair** (main): fixed quote before work, repairs start at $150, an acceptance check agreed in writing, no
-  charge if the repair fails it, 14-day warranty on the same issue. Care plan $120/mo after a paid repair.
-- Menu behind it: AI systems setup from $300 (local/private AI included, the client buys hardware directly),
-  second opinion $250, AI workshop $400, custom builds by quote.
-- AI is a capability ("we build with AI where it helps"), never the label.
+- Start with a **free diagnostic** for one workflow or app idea. The visitor gets a short written note. Repairs get one fixed quote; a custom app is quoted once its first version (MVP) is scoped.
+- **Repair and finish:** fix broken automations and integrations, or pick up stalled workflows and apps. Repairs start at $150, with a fixed quote, a written acceptance check, no charge if the repair fails it, and a 14-day warranty on the same issue. Care plan $120/mo after a paid repair.
+- **Custom apps:** portals, internal tools and integrations, quoted once the first version is scoped. Work may include the website forms, booking, checkout and portals that feed the system. Web design, SEO and ads are outside scope.
+- Other services: AI systems setup from $300 (local/private AI included; the client buys hardware directly), second opinion $250, AI workshop $400. AI is a capability, not the studio category.
 
 ## What the visitor must do
 

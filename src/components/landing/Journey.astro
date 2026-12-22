@@ -37,7 +37,8 @@ const plates = [
     text: 'We show you it passes, and hand over what we changed.',
   },
 ];
-const rowsHost = { host: 'diagnostic', step: 2, lead: DIAGNOSTIC_COPY.lookAtLabel, items: DIAGNOSTIC_COPY.lookAt };
+// Not DIAGNOSTIC_COPY.lookAtLabel: that wording is approved for /diagnostic/ only; the landing keeps this one.
+const rowsHost = { host: 'diagnostic', step: 2, lead: 'What we look at:', items: DIAGNOSTIC_COPY.lookAt };
 
 const log = [
   { t: '09:02:11', w: 'Form submitted', c: '200' },
@@ -368,7 +369,7 @@ const ro = [
     <div class="jx-close">
       <p class="jx-close-h">Want us to look at yours?</p>
       <a class="btn jx-cta" href="#08-contact" data-cta>{CTA_LABEL}</a>
-      <p class="jx-other">Built on something else? Send it anyway.</p>
+      <p class="jx-other">{REPAIR.otherStack}</p>
     </div>
   </div>
 </section>

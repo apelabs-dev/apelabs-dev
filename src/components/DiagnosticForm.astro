@@ -6,7 +6,7 @@
 // inline, loads Turnstile near the viewport and shows the confirmation in place.
 import Arrow from './Arrow.astro';
 import { FORM_COPY as F, FORM_ERRORS as E, PRIVACY_NOTE } from '../lib/copy';
-import { LIMITS, TOOL_OPTIONS, NOTICED_OPTIONS, HONEYPOT_FIELD } from '../lib/intake';
+import { FIX_OPTION, LIMITS, TOOL_OPTIONS, NOTICED_OPTIONS, REQUEST_TYPE_OPTIONS, HONEYPOT_FIELD } from '../lib/intake';
 
 interface Props {
   /** Heading level for the in-place confirmation (one below the section heading). */
@@ -92,6 +92,18 @@ const text = [
       <p class="error" id="f-tools-required" data-error="required" hidden>{E.required}</p>
     </fieldset>
 
+    <fieldset class="field" data-field="request_type">
+      <legend>{F.requestType.label}</legend>
+      <div class="checks checks--radio checks--long">
+        {REQUEST_TYPE_OPTIONS.map((opt, i) => (
+          <label class="check" for={`f-request-type-${i}`}>
+            <input id={`f-request-type-${i}`} type="radio" name="request_type" value={opt} data-fix={opt === FIX_OPTION || undefined} />
+            <span>{opt}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+
     <div class="field" data-field="problem">
       <label for="f-problem">
         {F.problem.label} <span class="req" aria-hidden="true">*</span>
@@ -108,8 +120,9 @@ const text = [
       <p class="error" id="f-problem-required" data-error="required" hidden>{E.required}</p>
     </div>
 
-    <fieldset class="field" data-field="noticed">
+    <fieldset class="field" data-field="noticed" aria-describedby="f-noticed-note">
       <legend>{F.noticed.label}</legend>
+      <p class="helper" id="f-noticed-note" data-nojs-note>{F.noticed.noJsHelper}</p>
       <div class="checks checks--radio">
         {NOTICED_OPTIONS.map((opt, i) => (
           <label class="check" for={`f-noticed-${i}`}>
@@ -288,6 +301,10 @@ const text = [
     grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
     gap: 8px;
     margin-top: 12px;
+  }
+  /* Longer labels: wide enough that none of them wraps inside its 44px box. */
+  .checks--long {
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
   }
   .check {
     display: flex;

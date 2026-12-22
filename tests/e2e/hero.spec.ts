@@ -103,9 +103,9 @@ test.describe('@hero', () => {
     await expect(hero.locator('.hero-eyebrow')).toHaveText('apeLabs / business system repair');
     await expect(hero.locator('h1')).toHaveText('We fix and build the business systems small teams run on.');
     await expect(hero.locator('h1 + .hero-examples')).toHaveText(
-      "Forms that never reach the CRM, bookings that don't sync, code that breaks without an error.",
+      "A lead that never reaches your CRM, a workflow left unfinished, or a custom portal for your team's operations.",
     );
-    await expect(hero.locator('.hero-sub')).toHaveText('When something stops working and nobody notices, start with a free diagnostic.');
+    await expect(hero.locator('.hero-sub')).toHaveText("Start with a free diagnostic. Tell us what needs fixing, what got stuck or what you'd like to build.");
     await expect(hero.locator('.hero-cta')).toHaveText(CTA);
     await expect(hero.locator('.hero-cta')).toHaveAttribute('href', '#08-contact');
     await expect(hero.locator('.hero-more')).toHaveText('See what you get back');
