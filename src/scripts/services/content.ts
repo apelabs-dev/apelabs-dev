@@ -49,8 +49,6 @@ export const services: readonly Service[] = [
 ];
 
 export const treatment = 'Deliverable diagram';
-// One honest note per panel, in the footer.
-export const note = 'Illustration · sample data';
 
 export const label = 'More services';
 export const heading = SERVICES.h2;

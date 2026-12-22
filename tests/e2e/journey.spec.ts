@@ -178,7 +178,6 @@ test.describe('@journey', () => {
     await page.waitForTimeout(SETTLE_MS);
     expect(await stageTop(page)).toBeCloseTo(top, 0);
     await expect(root.locator('.jx-card-check')).toBeVisible();
-    await expect(root.locator('[data-jx-where]')).toHaveText('Warranty');
     await noOverflow(page);
     await expect(page).toHaveScreenshot('journey-06.png');
 

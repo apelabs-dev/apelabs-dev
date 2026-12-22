@@ -45,7 +45,6 @@ const cropStyle = (element: ProofElement, cut: ProofCut): string =>
               </h3>
             )}
             <p class="pr3-desc">{p.desc}</p>
-            <p class="pr3-tag">{p.tag}</p>
             <p class="pr3-links">
               {p.links.map((link) => (
                 <a
@@ -106,7 +105,6 @@ const cropStyle = (element: ProofElement, cut: ProofCut): string =>
                   </div>
                 )}
               </div>
-              {p.caption && <figcaption class="pr3-cap">{p.caption}</figcaption>}
               {p.video?.description && (
                 <p class="sr-only" id={`pr3-a-${p.key}-vd`}>{p.video.description}</p>
               )}
@@ -303,16 +301,6 @@ const cropStyle = (element: ProofElement, cut: ProofCut): string =>
     color: var(--color-text-2);
   }
 
-  .pr3-tag {
-    margin-top: 6px;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    line-height: 16px;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--color-text-3);
-  }
-
   .pr3-links {
     display: flex;
     flex-wrap: wrap;
@@ -411,17 +399,6 @@ const cropStyle = (element: ProofElement, cut: ProofCut): string =>
     display: contents;
   }
 
-  .pr3-cap {
-    margin-top: 14px;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    line-height: 14px;
-    font-weight: 500;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--color-text-3);
-  }
-
   /* ---------------------------------------------------------------- the floating element */
 
   .pr3-show {
@@ -471,11 +448,6 @@ const cropStyle = (element: ProofElement, cut: ProofCut): string =>
 
   .pr3-show:hover .pr3-float-in {
     translate: 0 -6px;
-  }
-
-  .pr3-a .pr3-cap {
-    margin-top: 16px;
-    text-align: center;
   }
 
   /* ---------------------------------------------------------------- the facts rail */

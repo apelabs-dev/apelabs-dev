@@ -122,7 +122,6 @@ test.describe('@services', () => {
       await expect(panel(page, s.id)).toHaveClass(/is-open/);
       await expect(panel(page, s.id).locator('.sr3-play')).toHaveAttribute('data-mode', 'replay');
       await expect(panel(page, s.id).locator('.sr3-progress')).toHaveText('100%');
-      await expect(panel(page, s.id).locator('.sr3-note')).toHaveText('Illustration · sample data');
       await noOverflow(page);
       // HTML text over the filtered, scaled photo is composited; its anti-aliasing varies run to run
       // (identical geometry), so allow a sliver of pixels. Any layout or colour regression exceeds it.
@@ -305,7 +304,7 @@ test.describe('@services', () => {
           const out: string[] = [];
           const frame = root.querySelector('.sr3-frame')!.getBoundingClientRect();
           const panelEl = root.querySelector(`[data-service="${id}"]`)!;
-          const items = root.querySelectorAll<HTMLElement>('h2, .sr3-heading p, .sr3-service-name, .sr3-price, .sr3-treatment, .sr3-note, .sr3-play, .sr3-play-label, .sr3-progress, .sr3-detail, .sr3-more, .sr3-after > *');
+          const items = root.querySelectorAll<HTMLElement>('h2, .sr3-heading p, .sr3-service-name, .sr3-price, .sr3-treatment, .sr3-play, .sr3-play-label, .sr3-progress, .sr3-detail, .sr3-more, .sr3-after > *');
           for (const el of items) {
             const r = el.getBoundingClientRect();
             const cs = getComputedStyle(el);
@@ -596,7 +595,6 @@ test.describe('@services', () => {
         await p.scrollIntoViewIfNeeded();
         await expect(p.locator('.sr3-toggle')).toContainText(s.name);
         await expect(p.locator('.sr3-body')).toBeVisible();
-        await expect(p.locator('.sr3-note')).toHaveText('Illustration · sample data');
         await expect(p.locator('.sr3-controls')).toBeHidden();
         await expect(p.locator('.sr3-more')).toBeHidden();
         await expect(p.locator('.sr3-detail')).toBeVisible();

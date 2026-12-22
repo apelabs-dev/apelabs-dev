@@ -46,14 +46,12 @@ export interface ProofProject {
   lockup?: string;
   mark?: { src: string; width: number; height: number };
   desc: string;
-  tag: string;
   links: ProofLink[];
   frameFill: string;
   max: number;
   /** The still cut from the app; a row with a video may leave it out. */
   element?: ProofElement;
   video?: ProofVideo;
-  caption?: string;
   facts: ProofFact[];
 }
 
@@ -70,7 +68,6 @@ export const PROJECTS: ProofProject[] = [
     lockup: 'Hermes Finances',
     mark: { src: '/assets/proof/hf-icon.svg', width: 30, height: 30 },
     desc: 'A self-hosted finance dashboard.',
-    tag: 'public beta',
     links: [
       { label: 'Try the demo', href: 'https://financing.apelabs.dev/demo/', arrow: true },
       { label: 'GitHub', href: 'https://github.com/apelabs-dev/hermes-finance' },
@@ -95,7 +92,6 @@ export const PROJECTS: ProofProject[] = [
       height: 1080,
       label: 'Hermes Finances: I canceled my budget app (42 second video, with captions)',
     },
-    caption: 'Demo video, 42s, AI actors, synthetic data',
     facts: [
       {
         icon: 'wallet',
@@ -125,7 +121,6 @@ export const PROJECTS: ProofProject[] = [
     lockup: 'Mock Review',
     mark: { src: '/assets/proof/mr-icon.svg', width: 30, height: 30 },
     desc: 'Review boards for UI mockups, built as a Hermes plugin.',
-    tag: 'public, open source',
     links: [{ label: 'See it on GitHub', href: 'https://github.com/apelabs-dev/hermes-mock-review', arrow: true }],
     frameFill: '#15142b',
     max: 792,
@@ -139,7 +134,6 @@ export const PROJECTS: ProofProject[] = [
       description:
         'What the video shows: four review boards, each for a fictional brand. On Petal & Paw, a dog-walking site, Maya pins the "Book a walk" button and asks Hermes to make it louder, and Hermes replies that it is done. On-screen: "Pin what feels off. Hermes will respond." On Ledgerline, a finance app, each section is marked Approve, Change or Skip, and Hermes starts on a requested change. On Sky Forge, a game-art canvas, a teammate comments on one frame. On-screen: "Canvas boards for the whole team." On Inkwell, a magazine board, notes appear along the page: "Leave comments", "Adjust mocks live", "Wake Hermes in threads", "Call it from any thread" and "Updated UI". It ends on "Review UI mockups with your agent" and the install command, hermes plugins install mock-review.',
     },
-    caption: 'Promo video, 49s, fictional brands and data',
     facts: [
       {
         icon: 'message-square-warning',
@@ -168,7 +162,6 @@ export const PROJECTS: ProofProject[] = [
     name: 'sur9e',
     wordmark: { src: '/assets/proof/sur9e-logo.svg', alt: 'sur9e', width: 1063, height: 234 },
     desc: 'A local-first job-search toolkit.',
-    tag: 'public, open source',
     links: [
       { label: 'See sur9e', href: 'https://sur9e.com', arrow: true },
       { label: 'GitHub', href: 'https://github.com/apelabs-dev/sur9e' },

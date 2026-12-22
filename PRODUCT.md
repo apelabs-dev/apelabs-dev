@@ -34,15 +34,17 @@ No client repair records yet, and the site says so. It shows a labelled fictiona
 Co.) and three own builds (sur9e, hermes-finance, Mock Review), with no usage numbers. No logos, testimonials, metrics, people or
 repo links until cleared.
 One exception, cleared with the hermes-finance demo video (PR #8): its on-camera characters are AI-generated
-actors, not the founder, a customer or any real person, and the row labels the video as synthetic.
-The Mock Review promo video follows the same rule: its four brands and their data are fictional, and the row says so.
+actors, not the founder, a customer or any real person.
+The Mock Review promo video follows the same rule: its four brands and their data are fictional.
+Neither row carries a caption or status tag (owner decision, 2026-12-22).
 
 ## Constraints
 
 - Copy is the approved deck, verbatim. Never invent claims, metrics, clients or prices.
 - No passwords are ever requested. Form data is kept 90 days.
 - Analytics without cookies (Cloudflare Web Analytics). Spam check: Cloudflare Turnstile.
-- Every sample or illustrative artefact is labelled as such where a visitor could mistake it for real.
+- The sample report (`SampleReport.astro`) is labelled as fictional, not a client. The landing carries no such labels (owner
+  decision, 2026-12-22), so never put a real or real-looking client name, result or metric in its diagrams or cards.
 - Must work without JavaScript and without motion; accessible by keyboard and screen reader.
 
 ## Mode
