@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-The apeLabs website at **apelabs.dev** (business system repair for small teams). Static Astro site on
+The apeLabs website at **apelabs.dev** (business system fixes, unfinished projects and custom apps for small teams). Static Astro site on
 Cloudflare Pages, with one Pages Function for the free-diagnostic form and a separate mailer Worker.
 Product context: `PRODUCT.md`. Visual system: `DESIGN.md` (read it before any UI change).
 
@@ -52,6 +52,8 @@ enhancement; works without JS). `functions/api/diagnostic.ts` → `src/lib/intak
 Turnstile, honeypot, size cap, origin check), then → the `INTAKE_MAILER` service binding →
 `workers/intake-mailer` (one email to hello@apelabs.dev). `functions/diagnostic/_middleware.ts` shows
 server errors on the no-JS path. Nothing is stored. `FORM_DEV_SINK=1` logs instead of sending.
+The landing has its own copy of the form (`landing/Contact.astro` + `src/scripts/contact/`) posting the same fields.
+`src/scripts/request-type.ts` drives the optional request type on both: the timing question shows for a fix only.
 
 ## Key Conventions
 

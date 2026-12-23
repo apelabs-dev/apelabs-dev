@@ -37,7 +37,8 @@ const plates = [
     text: 'We show you it passes, and hand over what we changed.',
   },
 ];
-const rowsHost = { host: 'diagnostic', step: 2, lead: DIAGNOSTIC_COPY.lookAtLabel, items: DIAGNOSTIC_COPY.lookAt };
+// Not DIAGNOSTIC_COPY.lookAtLabel: that wording is approved for /diagnostic/ only; the landing keeps this one.
+const rowsHost = { host: 'diagnostic', step: 2, lead: 'What we look at:', items: DIAGNOSTIC_COPY.lookAt };
 
 const log = [
   { t: '09:02:11', w: 'Form submitted', c: '200' },
@@ -241,7 +242,6 @@ const ro = [
               </div>
 
               <div class="jx-card jx-card-note jx-scr" data-card="note">
-                <p class="jx-card-bar">ILLUSTRATIVE SAMPLE · fictional business · not a client, not a case study</p>
                 <div class="jx-card-body">
                   <span class="jx-seal">
                     <svg class="jx-seal-svg" viewBox={SEAL_VIEWBOX} width="1122" height="574" aria-hidden="true" focusable="false" set:html={SEAL_BODY} />
@@ -324,11 +324,6 @@ const ro = [
               <ul>{rowsHost.items.map((item) => <li>{item}</li>)}</ul>
             </div>
           </div>
-
-          <div class="jx-foot">
-            <span class="jx-tag" aria-hidden="true">Illustrative · fictional business</span>
-            <span class="jx-where" data-jx-where aria-hidden="true">Warranty</span>
-          </div>
         </div>
       </div>
 
@@ -368,7 +363,7 @@ const ro = [
     <div class="jx-close">
       <p class="jx-close-h">Want us to look at yours?</p>
       <a class="btn jx-cta" href="#08-contact" data-cta>{CTA_LABEL}</a>
-      <p class="jx-other">Built on something else? Send it anyway.</p>
+      <p class="jx-other">{REPAIR.otherStack}</p>
     </div>
   </div>
 </section>
@@ -593,20 +588,6 @@ const ro = [
     background:
       radial-gradient(circle at 1px 1px, var(--jx-dot) 1px, transparent 1.4px) 0 0 / 16px 16px,
       var(--jx-desk);
-  }
-  .jx-foot {
-    flex: none;
-    display: flex;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 10px 0 0;
-    border-top: 1px solid var(--jx-line);
-    font-family: var(--font-mono);
-    font-size: 11px;
-    line-height: 14px;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--color-text-3);
   }
 
   /* ---------------------------------------------------------------- steps */
@@ -1226,9 +1207,6 @@ const ro = [
     }
     .jx.jr-live .jx-stage-in {
       height: var(--jx-stage-h);
-    }
-    .jx.jr-live .jx-foot {
-      display: none;
     }
     .jx.jr-live .jx-step {
       min-height: max(62svh, 380px);

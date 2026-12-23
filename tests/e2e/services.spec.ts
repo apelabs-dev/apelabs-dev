@@ -4,11 +4,13 @@ import { noConsoleErrors, noOverflow, reducedMotion } from './helpers';
 
 // Deck order, copy and prices are the approved deck's; photos are the four approved files.
 const SERVICES = [
+  { id: 'build', name: 'Custom apps', price: 'quote only', photo: 'services-custom-builds.jpg' },
   { id: 'setup', name: 'AI systems setup', price: 'from $300', photo: 'services-ai-systems-setup.jpg' },
   { id: 'opinion', name: 'Second opinion', price: '$250', photo: 'services-second-opinion.jpg' },
-  { id: 'build', name: 'Custom builds', price: 'quote only', photo: 'services-custom-builds.jpg' },
   { id: 'workshop', name: 'AI workshop', price: '$400', photo: 'services-ai-workshop.jpg' },
 ] as const;
+/** A card's place in the deck, which is also the index the controller opens. */
+const at = (id: (typeof SERVICES)[number]['id']) => SERVICES.findIndex((s) => s.id === id);
 const FRAMES = [0, 0.2, 0.4, 0.6, 0.8, 1];
 const ROOT = '[id="05-services"]';
 const TOOLS: Record<string, string> = { HubSpot: 'hubspot', 'Google Sheets': 'googlesheets', Zapier: 'zapier', QuickBooks: 'quickbooks' };
@@ -120,7 +122,6 @@ test.describe('@services', () => {
       await expect(panel(page, s.id)).toHaveClass(/is-open/);
       await expect(panel(page, s.id).locator('.sr3-play')).toHaveAttribute('data-mode', 'replay');
       await expect(panel(page, s.id).locator('.sr3-progress')).toHaveText('100%');
-      await expect(panel(page, s.id).locator('.sr3-note')).toHaveText('Illustration · sample data');
       await noOverflow(page);
       // HTML text over the filtered, scaled photo is composited; its anti-aliasing varies run to run
       // (identical geometry), so allow a sliver of pixels. Any layout or colour regression exceeds it.
@@ -303,7 +304,7 @@ test.describe('@services', () => {
           const out: string[] = [];
           const frame = root.querySelector('.sr3-frame')!.getBoundingClientRect();
           const panelEl = root.querySelector(`[data-service="${id}"]`)!;
-          const items = root.querySelectorAll<HTMLElement>('h2, .sr3-heading p, .sr3-service-name, .sr3-price, .sr3-treatment, .sr3-note, .sr3-play, .sr3-play-label, .sr3-progress, .sr3-detail, .sr3-more, .sr3-after > *');
+          const items = root.querySelectorAll<HTMLElement>('h2, .sr3-heading p, .sr3-service-name, .sr3-price, .sr3-treatment, .sr3-play, .sr3-play-label, .sr3-progress, .sr3-detail, .sr3-more, .sr3-after > *');
           for (const el of items) {
             const r = el.getBoundingClientRect();
             const cs = getComputedStyle(el);
@@ -342,14 +343,15 @@ test.describe('@services', () => {
       return { x: 24, y: b.height - 24 };
     };
     await toggle('opinion').hover({ position: await stripAt('opinion') });
-    await expect.poll(async () => (await state(page)).open).toBe(1);
+    await expect.poll(async () => (await state(page)).open).toBe(at('opinion'));
     await expect(panel(page, 'opinion')).toHaveClass(/is-open/);
     await settle(page);
     const grown = await widths();
-    expect(grown[1]).toBeGreaterThan(closed[1] * 1.8);
-    expect(grown[1] / grown[0]).toBeGreaterThan(3.2);
-    expect(grown[1] / grown[0]).toBeLessThan(3.7);
-    expect(grown[0]).toBeLessThan(closed[0]);
+    const [wide, slim] = [at('opinion'), at('setup')];
+    expect(grown[wide]).toBeGreaterThan(closed[wide] * 1.8);
+    expect(grown[wide] / grown[slim]).toBeGreaterThan(3.2);
+    expect(grown[wide] / grown[slim]).toBeLessThan(3.7);
+    expect(grown[slim]).toBeLessThan(closed[slim]);
     expect(await panel(page, 'opinion').locator('img').evaluate((img) => getComputedStyle(img).filter)).toContain('brightness(0.26)');
     expect(await page.evaluate(() => document.querySelector('[id="05-services"]')!.getBoundingClientRect().width)).toBeLessThanOrEqual(1280);
 
@@ -360,22 +362,22 @@ test.describe('@services', () => {
     // Hover, then click: the click pins the card (does not toggle it shut); a second click closes it.
     const strip = await stripAt('setup');
     await toggle('setup').hover({ position: strip });
-    await expect.poll(async () => (await state(page)).open).toBe(0);
+    await expect.poll(async () => (await state(page)).open).toBe(at('setup'));
     await settle(page);
     await toggle('setup').click({ position: strip });
-    expect((await state(page)).open).toBe(0);
+    expect((await state(page)).open).toBe(at('setup'));
     await page.mouse.move(2, 2);
     await frames(page);
-    expect((await state(page)).open).toBe(0);
+    expect((await state(page)).open).toBe(at('setup'));
     await toggle('setup').click({ position: strip });
     await expect.poll(async () => (await state(page)).open).toBe(-1);
     await expect(toggle('setup')).toHaveAttribute('aria-expanded', 'false');
 
     // A plain click opens another card; the open card swaps, never two at once.
     await toggle('build').click();
-    await expect.poll(async () => (await state(page)).open).toBe(2);
+    await expect.poll(async () => (await state(page)).open).toBe(at('build'));
     await toggle('workshop').click();
-    await expect.poll(async () => (await state(page)).open).toBe(3);
+    await expect.poll(async () => (await state(page)).open).toBe(at('workshop'));
     await expect(page.locator(`${ROOT} .sr3-panel.is-open`)).toHaveCount(1);
   });
 
@@ -386,13 +388,13 @@ test.describe('@services', () => {
       await ready(page);
       const toggle = (id: string) => panel(page, id).locator('.sr3-toggle');
       await toggle('opinion').tap();
-      await expect.poll(async () => (await state(page)).open).toBe(1);
+      await expect.poll(async () => (await state(page)).open).toBe(at('opinion'));
       await expect(toggle('opinion')).toHaveAttribute('aria-expanded', 'true');
       await expect(panel(page, 'opinion').locator('.sr3-body')).toBeVisible();
       await toggle('opinion').tap();
       await expect.poll(async () => (await state(page)).open).toBe(-1);
       await toggle('workshop').tap();
-      await expect.poll(async () => (await state(page)).open).toBe(3);
+      await expect.poll(async () => (await state(page)).open).toBe(at('workshop'));
       await noOverflow(page);
     });
   });
@@ -404,7 +406,7 @@ test.describe('@services', () => {
 
     await toggle('setup').focus();
     await page.keyboard.press('Enter');
-    expect((await state(page)).open).toBe(0);
+    expect((await state(page)).open).toBe(at('setup'));
     await expect(toggle('setup')).toHaveAttribute('aria-expanded', 'true');
     expect(await focusedIs('setup')).toBe(true);
 
@@ -416,7 +418,7 @@ test.describe('@services', () => {
     expect(await focusedIs('setup')).toBe(true);
 
     await page.keyboard.press('Space');
-    expect((await state(page)).open).toBe(0);
+    expect((await state(page)).open).toBe(at('setup'));
     await page.keyboard.press('Space');
     expect((await state(page)).open).toBe(-1);
 
@@ -424,9 +426,9 @@ test.describe('@services', () => {
     await toggle('setup').focus();
     await page.keyboard.press('Enter');
     await panel(page, 'setup').locator('.sr3-play').focus();
-    await page.evaluate(() => document.querySelector('[id="05-services"]')!.__services!.open(2));
+    await open(page, at('build'));
     expect(await focusedIs('setup')).toBe(true);
-    expect((await state(page)).open).toBe(2);
+    expect((await state(page)).open).toBe(at('build'));
     await expect(panel(page, 'setup').locator('.sr3-body')).toBeHidden();
 
     // Tab order inside the open card reaches the play button, scrubber and disclosure.
@@ -440,7 +442,7 @@ test.describe('@services', () => {
     await ready(page);
     // Playback only starts while the card's artwork is on screen.
     await panel(page, 'setup').scrollIntoViewIfNeeded();
-    await open(page, 0);
+    await open(page, at('setup'));
     const playBtn = panel(page, 'setup').locator('.sr3-play');
     await expect.poll(async () => (await state(page)).running).toBe(true);
     await expect(playBtn).toHaveAttribute('data-mode', 'pause');
@@ -517,7 +519,7 @@ test.describe('@services', () => {
 
     // The section detail disclosures (More buttons) are real, keyboard-reachable toggles.
     const more = panel(page, 'setup').locator('.sr3-more');
-    await open(page, 0);
+    await open(page, at('setup'));
     await expect(more).toHaveAttribute('aria-expanded', 'false');
     await expect(panel(page, 'setup').locator('.sr3-detail')).toBeHidden();
     await more.click();
@@ -533,7 +535,7 @@ test.describe('@services', () => {
   test('destroy cancels frames and leaves readable final HTML', async ({ page }) => {
     await ready(page);
     await panel(page, 'opinion').scrollIntoViewIfNeeded();
-    await open(page, 1);
+    await open(page, at('opinion'));
     await expect.poll(async () => (await state(page)).running).toBe(true);
     await page.evaluate(() => document.querySelector('[id="05-services"]')!.__services!.destroy());
     expect(await page.evaluate(() => !!document.querySelector('[id="05-services"]')!.__services)).toBe(false);
@@ -593,7 +595,6 @@ test.describe('@services', () => {
         await p.scrollIntoViewIfNeeded();
         await expect(p.locator('.sr3-toggle')).toContainText(s.name);
         await expect(p.locator('.sr3-body')).toBeVisible();
-        await expect(p.locator('.sr3-note')).toHaveText('Illustration · sample data');
         await expect(p.locator('.sr3-controls')).toBeHidden();
         await expect(p.locator('.sr3-more')).toBeHidden();
         await expect(p.locator('.sr3-detail')).toBeVisible();
@@ -611,7 +612,7 @@ test.describe('@services', () => {
       });
       expect(finals.setup).toEqual(expect.arrayContaining(['HubSpot', 'Google Sheets', 'Zapier', 'AI workflow', 'Local AI', 'Assistant', 'Thanks, got it.', '12:04:04']));
       expect(finals.opinion).toEqual(expect.arrayContaining(['Written findings', 'ready', 'Permissions', 'Field mappings', 'Error paths', 'note · ready']));
-      expect(finals.build).toEqual(expect.arrayContaining(['app · custom build', 'ready', 'done', 'Critical flow', 'Fields', 'Navigation']));
+      expect(finals.build).toEqual(expect.arrayContaining(['app · custom app', 'ready', 'done', 'Critical flow', 'Fields', 'Navigation']));
       expect(finals.workshop).toEqual(expect.arrayContaining(['sample run · done', 'Web form', 'HubSpot', 'Email', 'remind on', 'Friday']));
       expect(finals.packets && finals.leave).toBe(true);
       await noOverflow(page);

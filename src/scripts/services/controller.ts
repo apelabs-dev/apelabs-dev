@@ -33,7 +33,7 @@ export interface ServicesState {
   paintCounts: number[];
 }
 export interface ServicesApi {
-  /** 0 setup, 1 opinion, 2 build, 3 workshop; anything else (-1) closes. */
+  /** 0 build, 1 setup, 2 opinion, 3 workshop; anything else (-1) closes. */
   open(i: number): void;
   /** 0..1; pauses the open card and paints that exact frame synchronously. */
   seek(p: number): void;

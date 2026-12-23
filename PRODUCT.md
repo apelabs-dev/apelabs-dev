@@ -1,7 +1,8 @@
 # PRODUCT.md — apeLabs
 
 Product truth for design work on apelabs.dev. Visual decisions live in DESIGN.md.
-Sources: positioning (locked 2026-10-27), the approved site copy deck (2026-10-30), the site direction brief.
+Sources: positioning (locked 2026-10-27; three jobs with equal standing since 2026-12-18), the approved site copy deck
+(2026-10-30, updated 2026-12-22), the site direction brief.
 
 ## What it is
 
@@ -17,13 +18,10 @@ cold or a record goes missing. Individuals can ask; there is no section for them
 
 ## The offer
 
-- Front door: a **free diagnostic**, a free, bounded look at one problem (no numeric cap is stated). The visitor
-  gets a short written note on what's broken and one fixed quote.
-- **Repair** (main): fixed quote before work, repairs start at $150, an acceptance check agreed in writing, no
-  charge if the repair fails it, 14-day warranty on the same issue. Care plan $120/mo after a paid repair.
-- Menu behind it: AI systems setup from $300 (local/private AI included, the client buys hardware directly),
-  second opinion $250, AI workshop $400, custom builds by quote.
-- AI is a capability ("we build with AI where it helps"), never the label.
+- Start with a **free diagnostic** for one workflow or app idea. The visitor gets a short written note. Repairs get one fixed quote; a custom app is quoted once its first version (MVP) is scoped.
+- **Repair and finish:** fix broken automations and integrations, or pick up stalled workflows and apps. Repairs start at $150, with a fixed quote, a written acceptance check, no charge if the repair fails it, and a 14-day warranty on the same issue. Care plan $120/mo after a paid repair.
+- **Custom apps:** portals, internal tools and integrations, quoted once the first version is scoped. Work may include the website forms, booking, checkout and portals that feed the system. Web design, SEO and ads are outside scope.
+- Other services: AI systems setup from $300 (local/private AI included; the client buys hardware directly), second opinion $250, AI workshop $400. AI is a capability, not the studio category.
 
 ## What the visitor must do
 
@@ -36,15 +34,17 @@ No client repair records yet, and the site says so. It shows a labelled fictiona
 Co.) and three own builds (sur9e, hermes-finance, Mock Review), with no usage numbers. No logos, testimonials, metrics, people or
 repo links until cleared.
 One exception, cleared with the hermes-finance demo video (PR #8): its on-camera characters are AI-generated
-actors, not the founder, a customer or any real person, and the row labels the video as synthetic.
-The Mock Review promo video follows the same rule: its four brands and their data are fictional, and the row says so.
+actors, not the founder, a customer or any real person.
+The Mock Review promo video follows the same rule: its four brands and their data are fictional.
+Neither row carries a caption or status tag (owner decision, 2026-12-22).
 
 ## Constraints
 
 - Copy is the approved deck, verbatim. Never invent claims, metrics, clients or prices.
 - No passwords are ever requested. Form data is kept 90 days.
 - Analytics without cookies (Cloudflare Web Analytics). Spam check: Cloudflare Turnstile.
-- Every sample or illustrative artefact is labelled as such where a visitor could mistake it for real.
+- The sample report (`SampleReport.astro`) is labelled as fictional, not a client. The landing carries no such labels (owner
+  decision, 2026-12-22), so never put a real or real-looking client name, result or metric in its diagrams or cards.
 - Must work without JavaScript and without motion; accessible by keyboard and screen reader.
 
 ## Mode

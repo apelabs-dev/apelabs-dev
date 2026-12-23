@@ -1,14 +1,14 @@
 ---
 import Icon from '../Icon.astro';
 import { CONTACT, FORM_COPY as F, FORM_ERRORS, PRIVACY_NOTE } from '../../lib/copy';
-import { LIMITS, TOOL_OPTIONS, NOTICED_OPTIONS, HONEYPOT_FIELD } from '../../lib/intake';
+import { FIX_OPTION, LIMITS, TOOL_OPTIONS, NOTICED_OPTIONS, REQUEST_TYPE_OPTIONS, HONEYPOT_FIELD } from '../../lib/intake';
 const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || (import.meta.env.DEV ? '1x00000000000000000000AA' : '');
 ---
 <section id="08-contact" class="contact" data-island="contact" aria-labelledby="contact-heading">
   <div class="contact-inner">
     <p class="label">Contact</p>
     <h2 id="contact-heading">{CONTACT.h2}</h2>
-    <p class="contact-body">We read every request and answer within one business day.</p>
+    <p class="contact-body">{CONTACT.body}</p>
     <div class="contact-ask">
       <div class="contact-panel" data-panel>
         <form data-email-well hidden novalidate aria-label="Request a free diagnostic">
@@ -44,14 +44,19 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || (import.meta.env.DE
                 <input id="contact-tools-other" enterkeyhint="next" name="tools_other" type="text" autocomplete="off" maxlength={LIMITS.toolsOther} aria-describedby="contact-tools-error" />
                 <p id="contact-tools-error" class="contact-error" hidden></p>
               </fieldset>
+              <fieldset class="contact-field" data-field="request_type">
+                <legend>{F.requestType.label} <span class="optional">(optional)</span></legend>
+                <div class="contact-choices">{REQUEST_TYPE_OPTIONS.map((option) => <label class="contact-choice"><input type="radio" name="request_type" value={option} data-fix={option === FIX_OPTION || undefined} /><span>{option}</span></label>)}</div>
+              </fieldset>
               <div class="contact-field" data-field="problem">
-                <label for="contact-problem">What should happen, and what happens instead?</label>
+                <label for="contact-problem">{F.problem.label}</label>
                 <p class="contact-hint" id="contact-problem-hint">{F.problem.helper}</p>
                 <textarea id="contact-problem" name="problem" rows="5" maxlength={LIMITS.problem} placeholder={F.problem.placeholder} required aria-describedby="contact-problem-hint contact-problem-error"></textarea>
                 <p id="contact-problem-error" class="contact-error" hidden></p>
               </div>
-              <fieldset class="contact-field" data-field="noticed">
-                <legend>When did you first notice it? <span class="optional">(optional)</span></legend>
+              <fieldset class="contact-field" data-field="noticed" aria-describedby="contact-noticed-note">
+                <legend>{F.noticed.label} <span class="optional">(optional)</span></legend>
+                <p class="contact-hint" id="contact-noticed-note" data-nojs-note>{F.noticed.noJsHelper}</p>
                 <div class="contact-choices">{NOTICED_OPTIONS.map((option) => <label class="contact-choice"><input type="radio" name="noticed" value={option} /><span>{option}</span></label>)}</div>
               </fieldset>
               <div class="contact-field">
@@ -67,7 +72,7 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || (import.meta.env.DE
           </form>
           <div class="contact-done" data-confirm hidden tabindex="-1" role="status">
             <h3>Got it. We'll be in touch within one business day.</h3>
-            <p>A person at apeLabs will read it and reply to the email you gave us.</p>
+            <p>{F.confirmation.body}</p>
             <p>Until then, please don't send passwords or customer data.</p>
             <p class="contact-sign">apeLabs</p>
           </div>

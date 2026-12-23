@@ -172,7 +172,6 @@
 [data-island="services"] .sr3-controls output { text-align: right; color: var(--sr3-muted); font-variant-numeric: tabular-nums; }
 [data-island="services"] .sr3-scrub-label { display: flex; min-width: 0; align-items: center; min-height: 36px; }
 [data-island="services"] .sr3-scrub { width: 100%; min-width: 0; accent-color: var(--sr3-orange); cursor: ew-resize; margin: 0; }
-[data-island="services"] .sr3-note { margin-left: auto; color: var(--sr3-muted); font-size: 10px; letter-spacing: .02em; white-space: nowrap; }
 [data-island="services"] .sr3-detail-row { padding: var(--space-1) var(--sr3-pad) var(--space-3); }
 [data-island="services"] :is(.sr3-more,.sr3-section-more) { min-height: 44px; background: transparent; border: 0; border-bottom: 1px solid var(--sr3-rule); padding: 10px 0; font-size: 12px; text-align: left; }
 [data-island="services"] :is(.sr3-more,.sr3-section-more)[aria-expanded=true] { border-color: var(--sr3-orange); }
@@ -225,7 +224,6 @@
   [data-island="services"] { --sr3-pad: var(--space-4); }
   [data-island="services"] .sr3-artifact-head { gap: var(--space-2); }
   [data-island="services"] .sr3-controls { flex-basis: 100%; gap: var(--space-2); }
-  [data-island="services"] .sr3-note { margin-left: 0; }
   [data-island="services"] .sr3-after { gap: 14px; }
 }
 @media (prefers-reduced-motion: reduce) {

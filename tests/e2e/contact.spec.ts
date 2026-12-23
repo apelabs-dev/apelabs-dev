@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { handleIntake, fieldsFromForm, validate, LIMITS, TOOL_OPTIONS, NOTICED_OPTIONS } from '../../src/lib/intake';
+import { handleIntake, fieldsFromForm, validate, FIX_OPTION, LIMITS, TOOL_OPTIONS, NOTICED_OPTIONS, REQUEST_TYPE_OPTIONS } from '../../src/lib/intake';
 import { noConsoleErrors, noOverflow } from './helpers';
 
 // Keep fixed shell controls out of the contact section's visual baselines. Playwright's
@@ -96,6 +96,7 @@ test.describe('@contact', () => {
     await expect(page.locator('#contact-business-error')).toBeHidden();
     await expect(page.locator('#contact-tools-error')).toBeHidden();
     await page.locator('#contact-tools-other').fill('Scheduling app');
+    await section(page).getByRole('radio', { name: FIX_OPTION, exact: true }).check();
     await section(page).getByRole('radio', { name: 'This week', exact: true }).check();
     await page.locator('#contact-extra').fill('Started after a settings change.');
     // Native tab order reaches both checkbox and radio controls.
@@ -113,6 +114,7 @@ test.describe('@contact', () => {
     expect(payload.get('email')).toBe('owner@example.com');
     expect(payload.getAll('tools')).toEqual(['Zapier', 'HubSpot']);
     expect(payload.get('tools_other')).toBe('Scheduling app');
+    expect(payload.get('request_type')).toBe(FIX_OPTION);
     expect(payload.get('noticed')).toBe('This week');
     expect(payload.get('extra')).toBe('Started after a settings change.');
     expect(payload.get('company_website')).toBe('');
@@ -126,6 +128,57 @@ test.describe('@contact', () => {
     await expect(section(page).getByText('90 days', { exact: false })).toBeVisible();
     console.assertNone();
   });
+
+  // The same question sits on both forms, driven by one module.
+  for (const form of [
+    { page: '/', root: '[data-island="contact"]', submit: 'Send my request' },
+    { page: '/diagnostic/', root: 'form[data-diagnostic-form]', submit: 'Send my request' },
+  ]) {
+    test(`request type on ${form.page}: timing shows for a fix only and is never sent after switching away`, async ({ page }) => {
+      const console = noConsoleErrors(page);
+      const payloads: URLSearchParams[] = [];
+      page.on('request', (request) => { if (new URL(request.url()).pathname === '/api/diagnostic') payloads.push(new URLSearchParams(request.postData() ?? '')); });
+      const root = page.locator(form.root);
+      const radio = (name: string) => root.getByRole('radio', { name, exact: true });
+      const timing = root.locator('[data-field="noticed"]');
+      if (form.page === '/') { await open(page); await expand(page); }
+      else {
+        await page.goto(form.page);
+        await expect(root.locator('[data-nojs-note]')).toBeHidden();
+        await root.locator('[name="name"]').fill('Alex');
+        await root.locator('[name="email"]').fill('owner@example.com');
+      }
+      await root.locator('[name="business"]').fill('Example Studio');
+      await root.getByRole('checkbox', { name: 'Zapier', exact: true }).check();
+      await root.locator('[name="problem"]').fill('Bookings should reach the CRM. Some records never arrive.');
+
+      // Nothing chosen: no timing question, and the no-JS note is gone for good.
+      await expect(timing).toBeHidden();
+      const [fix, finish, build] = REQUEST_TYPE_OPTIONS;
+      await radio(fix).check();
+      await expect(timing).toBeVisible();
+      await expect(timing.locator('[data-nojs-note]')).toBeHidden();
+      await expect(timing).not.toHaveAttribute('aria-describedby', /./);
+      for (const other of [finish, build]) {
+        await radio('This week').check();
+        await radio(other).check();
+        await expect(timing).toBeHidden();
+        // Coming back asks again rather than keeping the old answer.
+        await radio(fix).check();
+        await expect(timing).toBeVisible();
+        await expect(timing.locator('input:checked')).toHaveCount(0);
+      }
+      await radio('This week').check();
+      await radio(build).check();
+      await noOverflow(page);
+      await root.getByRole('button', { name: form.submit }).click();
+      await expect.poll(() => payloads.length).toBe(1);
+      expect(payloads[0].get('request_type')).toBe(build);
+      expect(payloads[0].has('noticed')).toBe(false);
+      expect(validate(fieldsFromForm(payloads[0])).ok).toBe(true);
+      console.assertNone();
+    });
+  }
 
   test('failed send, busy state, retry, name and URL-encoded contract', async ({ page }) => {
     const console = noConsoleErrors(page);
@@ -176,6 +229,7 @@ test.describe('@contact', () => {
     }
     expect(await section(page).locator('[name="tools"]').evaluateAll((els) => els.map((el) => (el as HTMLInputElement).value))).toEqual(TOOL_OPTIONS);
     expect(await section(page).locator('[name="noticed"]').evaluateAll((els) => els.map((el) => (el as HTMLInputElement).value))).toEqual(NOTICED_OPTIONS);
+    expect(await section(page).locator('[name="request_type"]').evaluateAll((els) => els.map((el) => (el as HTMLInputElement).value))).toEqual(REQUEST_TYPE_OPTIONS);
     await page.evaluate(() => (window as any).__contactWidget.options['expired-callback']());
     expect(await page.evaluate(() => (window as any).__contactWidget.resets)).toBe(1);
     await page.evaluate(() => (window as any).__contactWidget.options['error-callback']());
@@ -276,9 +330,15 @@ test.describe('@contact', () => {
       await expect(native.locator('#contact-email')).toBeVisible();
       await native.locator('#contact-email').fill('owner@example.com');
       await qualify(native);
+      // Without the script the timing question is always there, with the note that it is for fixes.
+      await expect(native.locator('#contact-noticed-note')).toBeVisible();
+      await expect(section(native).getByRole('radio', { name: 'This week', exact: true })).toBeVisible();
+      await section(native).getByRole('radio', { name: 'Something new to build', exact: true }).check();
       await send(native).click();
       await expect(native.getByText('Native request accepted by local fixture')).toBeVisible();
       expect(payload!.get('name')).toBe('(not provided)');
+      expect(payload!.get('request_type')).toBe('Something new to build');
+      expect(payload!.has('noticed')).toBe(false);
       expect(validate(fieldsFromForm(payload!)).ok).toBe(true);
       console.assertNone();
     } finally { await context.close(); }

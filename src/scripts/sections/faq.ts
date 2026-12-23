@@ -10,7 +10,7 @@
  * (::details-content, only under prefers-reduced-motion: no-preference).
  */
 
-export type Item = { id: number; q: string; a: string[]; list?: string[] };
+export type Item = { id: number; q: string; a: string[] };
 
 export function initFaq(root: Element | null): void {
   if (!root) return;

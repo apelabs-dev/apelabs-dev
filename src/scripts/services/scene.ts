@@ -225,7 +225,7 @@ function opinion(L: Layout) {
       ${findings.map(([a, b], i) => anim('enter', `${0.64 + i * 0.07} ${0.74 + i * 0.07}`, '-10 0', `${t(bx + CARD.padX, fy + rowY(i) + BASE.mono, `0${i + 1}`, 'sr3-mono sr3-orange-text')}${t(bx + CARD.padX + SP.s20, fy + rowY(i) + BASE.name, a, 'sr3-name sr3-name-s')}${muted(bx + fw - CARD.padX, fy + rowY(i) + BASE.mono, b, 'text-anchor="end"')}${i < 2 ? `<path class="sr3-divider" d="M${bx + CARD.padX} ${fy + rowY(i) + CARD.row + SP.s8}H${bx + fw - CARD.padX}"/>` : ''}`)).join('')}`, { ease: 'spring' })}`;
 }
 
-/* ---------------- Custom builds ---------------- */
+/* ---------------- Custom apps ---------------- */
 const FIELD = { h: SP.s20, label: monoW('stage') + SP.s12, padX: SP.s8 };
 const field = (x: number, y: number, w: number, k: string, v: string) =>
   `${muted(x, y + FIELD.h / 2 - CARD.row / 2 + BASE.mono, k)}<rect class="sr3-input" x="${x + FIELD.label}" y="${y}" width="${w - FIELD.label}" height="${FIELD.h}" rx="4"/>${t(x + FIELD.label + FIELD.padX, y + FIELD.h / 2 - CARD.row / 2 + BASE.mono, v, 'sr3-mono sr3-paper')}`;
@@ -256,7 +256,7 @@ const checkRow = (x: number, y: number, w: number, check: [number, string, strin
   return `${muted(x, y + BASE.mono, 'sample check')}<rect class="sr3-track" x="${tx}" y="${y + CARD.row / 2 - 2}" width="${tw}" height="4" rx="2"/><rect class="sr3-track-fill" x="${tx}" y="${y + CARD.row / 2 - 2}" width="${tw}" height="4" rx="2" data-fill=".7 .86"/>${chip(x + w, y, check, { anchor: 'end' })}`;
 };
 const shell = (x: number, y: number, w: number, h: number, shellChip: [number, string, string][]) =>
-  `<g class="sr3-shell"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="11" class="sr3-shell-face"/><path class="sr3-divider" d="M${x + 1} ${y + CARD.head}H${x + w - 1}"/>${[0, 1, 2].map((i) => `<circle class="sr3-tl" cx="${x + 16 + i * 12}" cy="${y + CARD.head / 2}" r="3.2"/>`).join('')}${muted(x + 56, y + CARD.head / 2 - CARD.row / 2 + BASE.mono, 'app · custom build')}${chip(x + w - CARD.padX, y + SP.s8, shellChip, { anchor: 'end' })}</g>`;
+  `<g class="sr3-shell"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="11" class="sr3-shell-face"/><path class="sr3-divider" d="M${x + 1} ${y + CARD.head}H${x + w - 1}"/>${[0, 1, 2].map((i) => `<circle class="sr3-tl" cx="${x + 16 + i * 12}" cy="${y + CARD.head / 2}" r="3.2"/>`).join('')}${muted(x + 56, y + CARD.head / 2 - CARD.row / 2 + BASE.mono, 'app · custom app')}${chip(x + w - CARD.padX, y + SP.s8, shellChip, { anchor: 'end' })}</g>`;
 
 function build(L: Layout) {
   const shellChip: [number, string, string][] = [
@@ -288,7 +288,7 @@ function build(L: Layout) {
       }).join(''),
     });
     const gap = (rw - 2 * CARD.padX - 3 * STEP.w) / 2;
-    return `${label(W.e, LABEL.wide, 'Custom build')}${label(W.w - W.e, LABEL.wide, 'After the diagnostic', 'end')}
+    return `${label(W.e, LABEL.wide, 'Custom app')}${label(W.w - W.e, LABEL.wide, 'After the diagnostic', 'end')}
       ${shell(sx, sy, sw, sh, shellChip)}
       ${socket(mx, my, nw, mh, 'slot · nav', snap(0.12, 0.32))}${socket(rx, my, rw, flowH, 'slot · flow', snap(0.3, 0.5))}${socket(rx, fy, rw, fieldsH, 'slot · fields', snap(0.48, 0.68))}
       ${ring(mx, my, nw, mh, snap(0.12, 0.32))}${ring(rx, my, rw, flowH, snap(0.3, 0.5))}${ring(rx, fy, rw, fieldsH, snap(0.48, 0.68))}
@@ -302,7 +302,7 @@ function build(L: Layout) {
   const fly = ny + CARD.mini + SP.s12, fdy = fly + flowH + SP.s12, cy = fdy + fieldsH + SP.s12, dv = cy + CARD.chip + SP.s12, ry = dv + SP.s12, sh = ry + CARD.row + SP.s12 - sy;
   const nav = card({ x: mx, y: ny, w: mw, mini: true, icon: 'panel-left', name: 'Navigation', dot: false, ports: [], body: muted(mx + mw - CARD.padX, ny + CARD.mini / 2 - CARD.row / 2 + BASE.mono, 'Leads · Jobs · Invoices', 'text-anchor="end"') });
   const gap = (mw - 2 * CARD.padX - 3 * STEP.w) / 2;
-  return `${label(N.e, LABEL.narrow, 'Custom build')}
+  return `${label(N.e, LABEL.narrow, 'Custom app')}
     ${shell(sx, sy, sw, sh, shellChip)}<path class="sr3-divider" d="M${sx + 1} ${dv}H${sx + sw - 1}"/>
     ${socket(mx, ny, mw, CARD.mini, 'slot · nav', snap(0.12, 0.32))}${socket(mx, fly, mw, flowH, 'slot · flow', snap(0.3, 0.5))}${socket(mx, fdy, mw, fieldsH, 'slot · fields', snap(0.48, 0.68))}
     ${ring(mx, ny, mw, CARD.mini, snap(0.12, 0.32))}${ring(mx, fly, mw, flowH, snap(0.3, 0.5))}${ring(mx, fdy, mw, fieldsH, snap(0.48, 0.68))}
@@ -385,7 +385,7 @@ const scenes: Record<Service['id'], (L: Layout) => string> = { setup, opinion, b
 const names: Record<Service['id'], string> = {
   setup: 'AI systems setup: existing tools send sample events to one AI workflow, which asks a local AI and drafts a reply',
   opinion: 'Second opinion: a review scan marks three findings on a small app flow and writes them up',
-  build: 'Custom builds: three modules snap into an app shell, which boots and passes a sample check',
+  build: 'Custom apps: three modules snap into an app shell, which boots and passes a sample check',
   workshop: 'AI workshop: sticky notes from a team board become three automated steps, then one sample run goes through',
 };
 

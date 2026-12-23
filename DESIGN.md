@@ -218,4 +218,4 @@ Code versions of the brand kit's block line (`Blocks.astro`, `src/lib/motif.ts`)
 - **Don't** build three-up icon cards, bento grids or fake dashboards. Use ledger rows or one report panel.
 - **Don't** nest a bordered box inside a panel.
 - **Don't** use orange for body text, or on the light paper colour at all except as a graphic.
-- **Don't** add people, mascots, stock photos, client logos, testimonials or invented metrics. The exceptions are the two Proof videos. The hermes-finance demo (PR #8): its on-camera characters are AI-generated, labelled synthetic, and are never the founder or a customer. The Mock Review promo: bright multi-brand comic art for four fictional brands, labelled as such, framed inside the player and never a pattern for the page around it.
+- **Don't** add people, mascots, stock photos, client logos, testimonials or invented metrics. The exceptions are the two Proof videos. The hermes-finance demo (PR #8): its on-camera characters are AI-generated and are never the founder or a customer. The Mock Review promo: bright multi-brand comic art for four fictional brands, framed inside the player and never a pattern for the page around it.

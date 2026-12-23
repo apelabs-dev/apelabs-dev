@@ -70,12 +70,6 @@ export function init(section: Element): JourneyHandle | null {
     return `-${top}px 0px -${bottom}px 0px`;
   };
 
-  const where = root.querySelector<HTMLElement>('[data-jx-where]');
-  const words = [...root.querySelectorAll('.jx-rail-t')].map((t) => t.textContent ?? '');
-  const writeWhere = (n: number) => {
-    if (where) where.textContent = words[n] ?? '';
-  };
-
   const renderer = createUi(view, { gsap, reduced });
   const rows = watchRows(view);
   const notes = createNotes(root, { desk: () => matches(DESK), docked: stacked });
@@ -92,11 +86,9 @@ export function init(section: Element): JourneyHandle | null {
       el.focus({ preventScroll: true });
     },
     onStep: (n) => {
-      writeWhere(n);
       notes.step(n);
     },
   });
-  writeWhere(journey.state().step);
   notes.step(journey.state().step);
 
   // Step anchors elsewhere on the page land on their step, with the board showing it.

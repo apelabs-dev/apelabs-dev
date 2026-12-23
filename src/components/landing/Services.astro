@@ -5,7 +5,7 @@
 // Without JS every photo, diagram final state and service line stays readable.
 import Icon from '../Icon.astro';
 import Arrow from '../Arrow.astro';
-import { services, treatment, note, label, heading, lede, after } from '../../scripts/services/content';
+import { services, treatment, label, heading, lede, after } from '../../scripts/services/content';
 import { collectIcons, symbolId } from '../../scripts/services/primitives';
 import { renderScene } from '../../scripts/services/scene';
 import '../../scripts/services/services.css';
@@ -70,7 +70,6 @@ const { value: scenes, icons } = collectIcons(() =>
                 </label>
                 <output class="sr3-progress">100%</output>
               </div>
-              <span class="sr3-note">{note}</span>
             </div>
             <div class="sr3-detail-row">
               <button type="button" class="sr3-more" aria-expanded="true" aria-controls={`${ID}-${s.id}-detail`} hidden>More about this service</button>

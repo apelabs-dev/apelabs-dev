@@ -25,6 +25,7 @@ const Heading = pageHeading ? 'h1' : 'h2';
           <ul class="ticks">
             {D.lookAt.map((item) => <li>{item}</li>)}
           </ul>
+          <p class="after-list">{D.lookAtBuild}</p>
         </div>
 
         <div class="block">
@@ -101,6 +102,12 @@ const Heading = pageHeading ? 'h1' : 'h2';
     margin-top: 0.72em;
     background: var(--color-ink);
     opacity: 0.6;
+  }
+  .after-list {
+    margin-top: 14px;
+    font-size: var(--text-small);
+    line-height: 1.5;
+    color: var(--color-muted);
   }
   .no-pass {
     padding: 18px 20px;
