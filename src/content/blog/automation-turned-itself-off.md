@@ -2,7 +2,7 @@
 title: The automation that turned itself off
 description: Zapier and Make can switch off a workflow after repeated errors, and nobody notices. How to find automations that stopped running and keep them on.
 pubDate: 2026-12-29
-draft: true
+draft: false
 ---
 Most people picture a broken automation as one that throws errors. The harder kind to catch throws a few errors and then stops running at all. Zapier's help center says a Classic Zap [turns itself off](https://help.zapier.com/hc/en-us/articles/8496037690637-How-to-troubleshoot-errors-in-Classic-Zaps) when 95% of its runs over the last seven days ended in errors. Make [stops scheduling a scenario](https://help.make.com/fix-errors-and-warnings) after a set number of errors in a row. Other tools have their own rules, and some also stop or hold runs when an account uses up its plan allowance. The workflow keeps its name and its place in the list. It just doesn't run.
 
